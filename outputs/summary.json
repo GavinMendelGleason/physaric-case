@@ -75,5 +75,7 @@
     "finding.json",
     "comparisons.csv",
     "risk_report.md"
-  ]
+  ],
+  "validity": "descriptive post-event difference; 2000 placebo shows the same summer-to-autumn direction; not event-specific",
+  "event_specific": false
 }

@@ -100,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
     summary = {
         "ingest": asdict(stats),
         "finding": finding["primary"],
+        "validity": finding.get("validity"),
+        "event_specific": finding.get("event_specific"),
         "outputs": [
             "events.parquet",
             "monthly_metrics.csv",

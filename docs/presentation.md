@@ -19,15 +19,14 @@ Argus reads communication metadata to show how organisations actually work. The 
 - Internal graph: `enron.com` and subdomains.
 - Deduplicate by message key; remove self-edges; UTC; 2001.
 
-## 4. Finding — 4 minutes
+## 4. What the evidence supports — 4 minutes
 
-Show `outputs/finding.md` and `outputs/monthly_metrics.csv`.
+Show `outputs/finding.md`, `outputs/fixed_cohort.md`, `outputs/hypotheses.md`.
 
-- Primary metric is **reciprocity of internal ties**, not message volume.
-- Pre/post 14 August event; event week excluded; split 20 August: 0.0833 → 0.1137, +36.5%, 95% CI [+0.0165, +0.0441], p=0.000735.
-- Transitivity +25.8% (p=0.0246); density, average degree, k-core and Gini flat.
-- September/October rise; June split not significant. Association, not causation.
-- Volume fell 28.8% but is summer-confounded; it is a comparison, not the pitch.
+- Descriptive result: reciprocity 0.0833 → 0.1137, +36.5%, 95% CI [+0.0165, +0.0441], p=0.000735.
+- Fixed cohort: reciprocity +27.2% (p=.009), transitivity +28.2% (p=.013).
+- Event-specific: not supported. 2000 no-crisis moves in the same direction; blinded detector ranks August third; dyad-level has no unique pre-event break.
+- Volume fell 28.8% but is summer-confounded; it is a comparison.
 
 ## 5. Longer view — 2 minutes
 
@@ -114,7 +113,7 @@ Show `outputs/risk_report.md`.
 ## Likely questions
 
 - Why not use content? The brief forbids it; direct identifiers are already sensitive enough.
-- Why this finding? Reciprocity is the largest significant change under the pre-declared rule; the full topology table and seasonal split are emitted.
+- Why this finding? It is the largest within-year change under the pre-declared rule, but it is descriptive; the controls do not make it event-specific.
 - Is it causal? No; observational weekly test.
 - Can you re-identify? Yes, likely, from behaviour; the risk report shows it and recommends aggregation/DP.
 - What would you do differently? Reviewed alias service, k-threshold/DP, connector provenance, DPIA.
