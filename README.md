@@ -40,7 +40,7 @@ Lean graph definitions and invariants, plus a Python cross-check:
 8. **Seasonal placebo and blinded detector.** A no-crisis 2000 calendar gives the same summer-to-autumn direction; a label-free graph-only change-point score ranks August 2001 third, not first. The finding is descriptive, not event-specific.
 9. **Coverage/exposure controls.** A fixed active-person cohort removes joiners/leavers; an executive-exposure event study compares exposed and unexposed people with a 2000 placebo; degree-preserving configuration nulls test reciprocity/transitivity against degree alone.
 10. **Dyad-level early warning.** Tracks reciprocal dyads, turn-taking and response gaps inside the executive neighborhood, with a 2000 calendar placebo. It does not produce a unique pre-event alarm.
-11. **Hypothesis portfolio.** Tests seasonal/coverage, direct-vs-broadcast, core/community stability and critical-slowing indicators. Only the early-warning variance is a candidate; reply-thread structure is not testable because the archive is sparse in `In-Reply-To`.
+11. **Hypothesis portfolio.** Tests seasonal/coverage, direct-vs-broadcast, core/community stability and critical-slowing indicators. The raw early-warning variance is reversed after weekly trend/Fourier seasonal adjustment; reply-thread structure is not testable because the archive is sparse in `In-Reply-To`.
 12. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
 13. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
 
@@ -94,6 +94,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/early_warning.csv` | Pre-event variance/autocorrelation by year |
 | `outputs/early_warning.md` | Early-warning caveats |
 | `outputs/hypotheses.md` | Hypothesis portfolio and verdicts |
+| `outputs/seasonal_adjusted.csv` | Weekly trend/Fourier residual variance and autocorrelation |
+| `outputs/seasonal_adjusted.md` | Seasonally adjusted early-warning reading |
+| `outputs/seasonal_adjusted.png` | Reciprocity/transitivity residual series |
 | `outputs/topology_report.md` | Graph measures, seasonal and split-sensitivity view |
 | `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
 | `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |

@@ -342,14 +342,14 @@ def build() -> None:
         ("H1  Seasonal / coverage", "Not event-specific; 2000 moves same way"),
         ("H2  Direct vs broadcast", "Direct share up in both years; no unique shift"),
         ("H3  Core / community", "Core Jaccard .286; overlap .157; composition changed"),
-        ("H4  Early warning", "2001 reciprocity variance 3.3x; lag-1 +.54 vs -.57"),
+        ("H4  Early warning", "Raw variance 3.3x; seasonally adjusted residual variance lower"),
         ("H5  Reply threads", "Not testable: In-Reply-To sparse / not allowed"),
     ]
     y = 245
     for label, verdict in rows:
         d.text((140, y), label, font=font(FS, 27), fill=GREEN)
         y = para(d, verdict, 720, y, 1080, font(FR, 25), FG) + 22
-    d.text((120, 790), "Only H4 remains a candidate alarm; seven monthly points, no threshold test.", font=font(FR, 24), fill=ORANGE)
+    d.text((120, 790), "Seasonal adjustment removes the H4 variance signal; no hypothesis is an alarm.", font=font(FR, 24), fill=ORANGE)
     d.text((120, 835), "No hypothesis reaches an event-specific predictive claim.", font=font(FR, 24), fill=MUTED)
     slides.append(im)
 

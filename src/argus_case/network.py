@@ -68,9 +68,9 @@ def long_monthly_metrics(events: pd.DataFrame) -> pd.DataFrame:
     return monthly_metrics(events, years=(1999, 2000, 2001, 2002))
 
 
-def weekly_metrics(events: pd.DataFrame) -> pd.DataFrame:
+def weekly_metrics(events: pd.DataFrame, years: tuple[int, ...] = (2001,)) -> pd.DataFrame:
     ev = _internal_edges(events)
-    ev = ev.loc[ev["sent_at"].dt.year == 2001].copy()
+    ev = ev.loc[ev["sent_at"].dt.year.isin(years)].copy()
     # ISO week start (Monday) in UTC
     ev["week"] = (ev["sent_at"] - pd.to_timedelta(ev["sent_at"].dt.day_of_week, unit="D")).dt.normalize()
     rows: list[dict[str, object]] = []

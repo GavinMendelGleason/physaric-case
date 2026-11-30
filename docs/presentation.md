@@ -73,7 +73,7 @@ Show `outputs/hypotheses.md` and the individual reports.
 - H1 seasonal/coverage: not event-specific.
 - H2 direct vs broadcast: both years direct share rises; no unique shift.
 - H3 core/community: core Jaccard `.286`, community overlap `.157`; composition changed.
-- H4 early warning: 2001 pre-event reciprocity variance `3.3x` 2000; lag-1 `+0.54` vs `−0.57`; candidate only.
+- H4 early warning: raw variance `3.3x`; after weekly trend/Fourier adjustment residual variance is lower in 2001 (`0.00013` vs `0.00055`); not supported.
 - H5 reply threads: not testable; `In-Reply-To` is sparse and not in the allowlist.
 
 ## 10. Topology evidence — 2 minutes

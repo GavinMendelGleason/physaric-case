@@ -27,6 +27,7 @@ from .network import (
 from .placebo import build_placebo
 from .pseudonyms import Pseudonymizer, load_or_create_key
 from .risk import build_risk_report
+from .seasonal import seasonal_adjusted
 from .smallworld import build_smallworld
 from .study import degree_null, exposure_event_study, fixed_cohort
 
@@ -81,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     directness, _ = directness_study(events, out)
     core = core_community(events, out)
     early = early_warning(monthly_long, out)
+    seasonal_adjusted(events, out)
     write_hypothesis_results(directness, core, early, out / "hypotheses.md")
 
     print("Writing topology report", file=sys.stderr)
@@ -130,6 +132,9 @@ def main(argv: list[str] | None = None) -> int:
             "early_warning.csv",
             "early_warning.md",
             "hypotheses.md",
+            "seasonal_adjusted.csv",
+            "seasonal_adjusted.md",
+            "seasonal_adjusted.png",
             "weekly_metrics.csv",
             "external_share.csv",
             "monthly_network.png",
