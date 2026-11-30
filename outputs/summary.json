@@ -74,7 +74,10 @@
     "finding.md",
     "finding.json",
     "comparisons.csv",
-    "risk_report.md"
+    "risk_report.md",
+    "decay_windows.csv",
+    "decay_windows.md",
+    "decay_windows.png"
   ],
   "validity": "descriptive post-event difference; 2000 placebo shows the same summer-to-autumn direction; not event-specific",
   "event_specific": false

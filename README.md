@@ -87,6 +87,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/dyad_did.csv` | Pre/post dyad differences |
 | `outputs/dyad_pre_event.csv` | Pre-event dyad window vs 2000 |
 | `outputs/dyad_study.md` | Dyad analysis caveats |
+| `outputs/decay_windows.csv` | Two-week decay-weighted sliding-window structure terms |
+| `outputs/decay_windows.md` | Decay-window method and caveats |
+| `outputs/decay_windows.png` | Structural-term trajectories, 2000-2001 |
 | `outputs/directness_did.csv` | Direct/CC/broadcast before-after by year |
 | `outputs/directness_event_study.png` | Directness event-study plot |
 | `outputs/directness.md` | Directness hypothesis report |

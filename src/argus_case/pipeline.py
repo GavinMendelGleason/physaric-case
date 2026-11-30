@@ -12,6 +12,7 @@ import pandas as pd
 
 from .analysis import build_finding
 from .blinded import build_blinded
+from .decay import build_decay_windows
 from .dyad import build_dyad_study
 from .hypotheses import core_community, directness_study, early_warning, write_hypothesis_results
 from .ingest import ingest
@@ -77,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     exposure_event_study(events, out)
     degree_null(events, out)
     build_dyad_study(events, out)
+    build_decay_windows(events, out)
 
     print("Running hypothesis portfolio", file=sys.stderr)
     directness, _ = directness_study(events, out)
@@ -125,6 +127,9 @@ def main(argv: list[str] | None = None) -> int:
             "dyad_did.csv",
             "dyad_pre_event.csv",
             "dyad_study.md",
+            "decay_windows.csv",
+            "decay_windows.md",
+            "decay_windows.png",
             "directness_event_study.csv",
             "directness_event_study.png",
             "directness_did.csv",
