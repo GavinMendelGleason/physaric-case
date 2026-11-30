@@ -22,19 +22,29 @@ Tests:
 uv run pytest
 ```
 
+Lean graph definitions and invariants:
+
+```bash
+cd lean
+nix develop -c lake build
+```
+
 ## What this does
 
 1. **Header-only ingest.** Reads bytes until the first blank line. Subject, folders, filenames, MIME headers and bodies are discarded as they are encountered; they never enter the parser. The allowlist is in `src/argus_case/headers.py`.
 2. **Identity resolution.** Conservative, deterministic merging of addresses that share a multi-token name and organisation root, with local-part token support. It does not merge single first names or external organisations.
 3. **Pseudonymisation.** Stable HMAC-SHA256 identifiers for people and organisations, using a generated key at `data/private/pseudonym.key` (gitignored). No raw identifiers are written to outputs.
-4. **Temporal network.** Monthly 2001 snapshots of the internal Enron graph, plus weekly snapshots for period comparison. Metrics: messages, active nodes, edges, density, average degree, largest-component share, degree centralisation, average clustering.
-5. **One finding.** A pre/post mid-August 2001 comparison (Skilling resigned; Lay returned), with Mann–Whitney p-value and bootstrap confidence interval. It is an association, not a causal claim.
-6. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
+4. **Temporal network.** Monthly 2001 snapshots of the internal Enron graph, plus weekly snapshots for period comparison. Metrics include density, average degree, largest-component share, degree centralisation, clustering, reciprocity, transitivity, assortativity, maximum k-core and degree Gini.
+5. **One finding.** Volume is seasonally confounded, so the primary finding is graph topology: internal-tie reciprocity rose after mid-August 2001. The volume comparison and the summer/autumn view are still emitted. It is an association, not a causal claim.
+6. **Topology report.** Separate pre/post, seasonal and tie-turnover views, so a volume lull and a structural change are not conflated.
+7. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
+8. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
 
 ## Deliverables
 
 - `outputs/finding.md` — one finding with metric, confidence interval, p-value and caveat
 - `outputs/monthly_network.png` — monthly internal network for 2001
+- `outputs/topology_report.md` — graph measures, seasonal view and tie turnover
 - `outputs/risk_report.md` — linkage and k-anonymity risk, plus a mitigated view
 - `docs/presentation.pdf` — the 15-minute walkthrough
 - `docs/decision-record.md` — bounded data decisions
@@ -49,6 +59,10 @@ uv run pytest
 | `outputs/weekly_metrics.csv` | Weekly 2001 network metrics |
 | `outputs/external_share.csv` | Internal vs external edge share |
 | `outputs/monthly_network.png` | Monthly network chart |
+| `outputs/topology_report.md` | Graph measures, seasonal and split-sensitivity view |
+| `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
+| `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |
+| `outputs/edge_turnover.csv` | Adjacent-week tie Jaccard and churn |
 | `outputs/finding.md` | One finding with evidence, confidence, limits |
 | `outputs/finding.json` | Machine-readable finding and comparisons |
 | `outputs/comparisons.csv` | All pre/post comparisons |
@@ -64,6 +78,9 @@ See `docs/decision-record.md` for the detailed data boundary, identity resolutio
 See `docs/ai-workflow.md` for the AI-assisted build workflow and its guardrails.
 
 See `docs/presentation.pdf` for the 15-minute walkthrough.
+
+The Lean package is `lean/`; it uses the flake for Lean 4.35 and mathlib, and
+`lake build` checks the definitions, triangle fixture and invariants.
 
 ## Limits
 

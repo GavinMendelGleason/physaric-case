@@ -10,8 +10,12 @@ maildir file
   -> HMAC pseudonymiser
   -> pseudonymised edge table (Parquet)
   -> monthly/weekly graph metrics
+  -> topology report (seasonal/split sensitivity)
   -> finding + risk report
 ```
+
+The Lean package `lean/` mirrors the graph vocabulary and proves degree,
+density, reciprocity and edge-count invariants for the same finite-graph model.
 
 One command: `./run.sh`.
 
@@ -54,9 +58,11 @@ Stable across runs with the same key; irreversible without it. No reversible map
 
 ## Finding
 
-Pre/post 15 August 2001 (Skilling resigned; Lay returned). The pipeline computes all network metrics, selects the largest significant change, and reports the effect size, bootstrap CI, Mann–Whitney p-value and three alternative split dates. It explicitly labels the result as observational.
+The primary claim is topological, not volume: internal-tie reciprocity rose from 0.0828 before 15 August to 0.1137 afterward (+37.4%), with a 95% bootstrap CI of [+0.0163, +0.0445] and Mann–Whitney p=0.00054. Transitivity rose +25.4% (p=0.023); density, average degree, maximum k-core and degree Gini stayed roughly flat. The graph became more reciprocal and clustered, not merely larger.
 
-The finding is selected by a deterministic rule (largest absolute percentage change among significant metrics), not by choosing a narrative after seeing the result. The full comparison table is emitted so a reader can audit the choice.
+Volume fell 27.3%, but summer is a plausible confounder. It is kept as a comparison and explicitly caveated in `finding.md` and `topology_report.md`, not used as the primary claim.
+
+The finding is selected by a deterministic rule (largest absolute percentage change among significant metrics), not by choosing a narrative after seeing the result. The full comparison table and three alternative split dates are emitted so a reader can audit the choice. The June split is not significant for reciprocity, so the August timing is not a clean natural experiment.
 
 ## Re-identification risk
 
@@ -72,16 +78,19 @@ The conclusion is that person-level monthly behaviour is highly identifying. A r
 ## What I would change with real customer data
 
 1. Replace the public-corpus identity heuristics with a reviewed identity/alias service and explicit confidence.
-2. Add k-threshold suppression and differential privacy at the query layer, not just the report.
-3. Add connector-level provenance, consent and retention controls.
-4. Separate raw-zone, pseudonymised-zone and aggregate-zone access with audited jobs.
-5. Add a proper DPIA, works-council review and ISO 27001 control mapping before any pilot data lands.
-6. Validate the network model with the professor's stochastic assumptions; prove deterministic invariants, test stochastic ones.
+2. Carry the finite-graph definitions into the production pipeline: Lean proves the deterministic invariants, while stochastic assumptions remain testable hypotheses.
+3. Add k-threshold suppression and differential privacy at the query layer, not just the report.
+4. Add connector-level provenance, consent and retention controls.
+5. Separate raw-zone, pseudonymised-zone and aggregate-zone access with audited jobs.
+6. Add a proper DPIA, works-council review and ISO 27001 control mapping before any pilot data lands.
+7. Validate the network model with the professor's stochastic assumptions; prove deterministic invariants, test stochastic ones.
 
 ## Trade-offs
 
 - **Strict header-only** over content-rich resolution: safer, less accurate.
 - **Conservative identity merging** over recall: fewer false merges, more duplicates.
 - **Monthly/weekly graph** over message-level causal model: interpretable, not causal.
+- **Topology over raw volume**: removes the most obvious summer confound, but the August split is still observational.
+- **Lean for deterministic vocabulary and invariants** rather than for the empirical computation: the Python instrument stays auditable, the formal layer pins meanings.
 - **HMAC pseudonyms** over tokenisation vault: no reversible mapping, simpler, but no legitimate re-identification path.
 - **One command** over a distributed stack: reproducible on a laptop, slower on the full corpus.

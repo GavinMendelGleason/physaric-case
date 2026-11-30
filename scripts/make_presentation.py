@@ -26,7 +26,7 @@ FS = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 FR = "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
 
 
-def finding_chart() -> Path | None:
+def finding_chart(metric: str = "reciprocity") -> Path | None:
     monthly_path = OUT / "monthly_metrics.csv"
     if not monthly_path.exists():
         return None
@@ -39,14 +39,17 @@ def finding_chart() -> Path | None:
     if monthly.empty:
         return None
     labels = pd.to_datetime(monthly["month"]).dt.strftime("%b").tolist()
+    values = monthly[metric] if metric in monthly.columns else monthly["messages"]
+    title = "Monthly internal-tie reciprocity, 2001" if metric == "reciprocity" else "Monthly internal messages, 2001"
+    ylabel = "reciprocity" if metric == "reciprocity" else "messages"
     fig, ax = plt.subplots(figsize=(8.6, 4.6), dpi=160)
-    ax.plot(range(len(monthly)), monthly["messages"], color="#129B62", marker="o", linewidth=2.4, markersize=5)
+    ax.plot(range(len(monthly)), values, color="#129B62", marker="o", linewidth=2.4, markersize=5)
     ax.axvline(7.0, color="#F59E0B", linestyle="--", linewidth=1.8)
-    ax.text(7.1, monthly["messages"].max() * 0.92, "15 Aug", color="#B45309", fontsize=9, fontweight="bold")
+    ax.text(7.1, values.max() * 0.92, "15 Aug", color="#B45309", fontsize=9, fontweight="bold")
     ax.set_xticks(range(len(monthly)))
     ax.set_xticklabels(labels, fontsize=10)
-    ax.set_title("Monthly internal messages, 2001", loc="left", fontsize=12, fontweight="bold")
-    ax.set_ylabel("messages", fontsize=10)
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold")
+    ax.set_ylabel(ylabel, fontsize=10)
     ax.grid(axis="y", alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -164,15 +167,18 @@ def build() -> None:
     im, d = base(4)
     d.text((120, 80), "One finding", font=font(FB, 58), fill=FG)
     if primary:
-        d.text((120, 155), "Primary metric: internal message volume (weekly mean)", font=font(FR, 27), fill=MUTED)
-        d.text((120, 230), f"{primary.get('early_mean', 0):,.2f} → {primary.get('late_mean', 0):,.2f}", font=font(FB, 58), fill=FG)
+        metric = primary.get("metric", "reciprocity")
+        label = primary.get("label", metric)
+        fmt = lambda v: f"{v:,.4f}" if abs(v) < 10 else f"{v:,.2f}"
+        d.text((120, 155), f"Primary metric: {label} (weekly mean)", font=font(FR, 27), fill=MUTED)
+        d.text((120, 230), f"{fmt(primary.get('early_mean', 0))} → {fmt(primary.get('late_mean', 0))}", font=font(FB, 58), fill=FG)
         d.text((120, 310), f"{primary.get('percent_change', 0):+.1f}%", font=font(FB, 54), fill=ORANGE)
-        d.text((120, 390), f"95% CI [{primary.get('ci_low', 0):+.2f}, {primary.get('ci_high', 0):+.2f}]  ·  p={primary.get('p_value', 1):.3g}", font=font(FR, 26), fill=MUTED)
+        d.text((120, 390), f"95% CI [{primary.get('ci_low', 0):+.4f}, {primary.get('ci_high', 0):+.4f}]  ·  p={primary.get('p_value', 1):.3g}", font=font(FR, 26), fill=MUTED)
         d.text((120, 450), f"Confidence: {primary.get('confidence', 'exploratory')}", font=font(FS, 28), fill=GREEN)
-        para(d, "Weekly pre/post means; the chart is monthly. Observational association, not a causal claim. Full comparison table in outputs/comparisons.csv.", 120, 520, 760, font(FR, 24), MUTED)
+        para(d, "Weekly pre/post means; the chart is monthly. Volume is seasonally confounded and is a comparison. Observational, not causal.", 120, 520, 760, font(FR, 24), MUTED)
     else:
         d.text((120, 230), "Insufficient weekly data for a finding.", font=font(FS, 34), fill=ORANGE)
-    chart = finding_chart()
+    chart = finding_chart(primary.get("metric", "reciprocity") if primary else "reciprocity")
     if chart:
         img = Image.open(chart).convert("RGB")
         img.thumbnail((900, 520))
@@ -213,7 +219,8 @@ def build() -> None:
     items = [
         ("Corpus", "Senior-staff archive, not a census. Missing messages and aliases."),
         ("Identity", "Conservative merge under-merges; safer than false joins."),
-        ("Finding", "Weekly observational test; not causal identification."),
+        ("Finding", "Reciprocity rises after the split, but the June placebo is not significant; not causal."),
+        ("Volume", "Message volume is summer-confounded and is only a comparison."),
         ("Privacy", "Person-level behaviour is identifying; release aggregates or DP."),
         ("Scope", "Headers only by design; no topic or content analysis."),
     ]
@@ -228,10 +235,10 @@ def build() -> None:
     d.text((120, 80), "What I would do at Physaric", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Formalise the flow model; test the data against it.", font=font(FR, 27), fill=MUTED)
     left = [
-        "Formalise entities, observations, temporal graph in Lean",
-        "Make assumptions and invariants explicit",
-        "Extract a reference implementation / oracle",
-        "Flag stochastic assumptions as hypotheses",
+        "Define the finite graph vocabulary in Lean 4 + mathlib",
+        "Prove degree, density and reciprocity invariants",
+        "Keep the Python implementation as the empirical instrument",
+        "Flag stochastic assumptions as testable hypotheses",
     ]
     right = [
         "Ingest pseudonymised M365/Slack metadata",
@@ -255,7 +262,7 @@ def build() -> None:
     # 8
     im, d = base(8)
     d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
-    d.text((120, 285), "A finding with evidence.", font=font(FB, 78), fill=GREEN)
+    d.text((120, 285), "A graph finding with evidence.", font=font(FB, 74), fill=GREEN)
     d.text((120, 390), "A risk assessment that says what it cannot protect.", font=font(FB, 50), fill=FG)
     d.text((120, 520), "One command. Tests included. No raw identifiers in outputs.", font=font(FR, 30), fill=MUTED)
     d.line([120, 640, 760, 640], fill=ORANGE, width=6)

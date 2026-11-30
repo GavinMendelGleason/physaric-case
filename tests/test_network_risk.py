@@ -2,6 +2,7 @@ import pandas as pd
 
 from argus_case.network import monthly_metrics, weekly_metrics
 from argus_case.risk import k_anonymity, person_features, scan_for_raw_email
+from argus_case.topology import TOPOLOGY_METRICS, metrics_for_group
 
 
 def make_events():
@@ -34,6 +35,20 @@ def test_weekly_metrics():
     w = weekly_metrics(make_events())
     assert len(w) == 2
     assert w["messages"].sum() == 4
+    assert set(TOPOLOGY_METRICS).issubset(w.columns)
+
+
+def test_topology_measures():
+    metrics = metrics_for_group(make_events().loc[lambda d: d["internal_edge"]])
+    assert metrics["active_nodes"] == 3
+    assert metrics["edges"] == 3
+    assert metrics["density"] == 1.0
+    assert metrics["avg_degree"] == 2.0
+    assert metrics["largest_component_share"] == 1.0
+    assert metrics["transitivity"] == 1.0
+    assert metrics["max_k_core"] == 2.0
+    assert metrics["degree_gini"] == 0.0
+    assert metrics["reciprocity"] == 0.5
 
 
 def test_risk_overview():

@@ -2,17 +2,17 @@
   "split": "2001-08-15",
   "event": "Jeff Skilling resigned as CEO and Kenneth Lay returned in mid-August 2001",
   "primary": {
-    "metric": "messages",
-    "label": "internal message volume",
-    "early_mean": 3856.181818181818,
-    "late_mean": 2802.7,
-    "difference": -1053.4818181818182,
-    "percent_change": -27.31929841105191,
-    "p_value": 0.027028758689219272,
-    "ci_low": -2029.4,
-    "ci_high": -6.762007575758114,
-    "confidence": "moderate",
-    "direction": "fell",
+    "metric": "reciprocity",
+    "label": "reciprocity of internal ties",
+    "early_mean": 0.08280280046141579,
+    "late_mean": 0.11373213281273153,
+    "difference": 0.030929332351315744,
+    "percent_change": 37.35300277160083,
+    "p_value": 0.0005424644516932903,
+    "ci_low": 0.016326876478166965,
+    "ci_high": 0.04445547183202791,
+    "confidence": "high",
+    "direction": "rose",
     "weeks_before": 33,
     "weeks_after": 20
   },
@@ -46,39 +46,39 @@
     {
       "metric": "edges",
       "label": "distinct internal communication ties",
-      "early_mean": 5975.69696969697,
+      "early_mean": 5975.666666666667,
       "late_mean": 7788.45,
-      "difference": 1812.7530303030298,
-      "percent_change": 30.33542429436403,
+      "difference": 1812.7833333333328,
+      "percent_change": 30.336085234562383,
       "p_value": 0.20877766894813266,
-      "ci_low": -103.82969696969674,
-      "ci_high": 3711.6783333333333,
+      "ci_low": -103.79863636363613,
+      "ci_high": 3711.7389393939393,
       "early_weeks": 33,
       "late_weeks": 20
     },
     {
       "metric": "density",
       "label": "internal network density",
-      "early_mean": 0.0016811013335003486,
+      "early_mean": 0.0016810977604599915,
       "late_mean": 0.001748055297837725,
-      "difference": 6.695396433737647e-05,
-      "percent_change": 3.9827441096585496,
+      "difference": 6.695753737773354e-05,
+      "percent_change": 3.982965116758721,
       "p_value": 0.15500355156508108,
-      "ci_low": -0.0002958271482276842,
-      "ci_high": 0.0005040725660193736,
+      "ci_low": -0.00029581660775863044,
+      "ci_high": 0.0005040760497337215,
       "early_weeks": 33,
       "late_weeks": 20
     },
     {
       "metric": "avg_degree",
       "label": "average internal degree",
-      "early_mean": 4.338378454024927,
+      "early_mean": 4.338363740244735,
       "late_mean": 4.583881654751304,
-      "difference": 0.2455032007263771,
-      "percent_change": 5.658870090012819,
+      "difference": 0.24551791450656868,
+      "percent_change": 5.659228437418172,
       "p_value": 0.16593648522819726,
-      "ci_low": -0.12551452986772427,
-      "ci_high": 0.6156016492283933,
+      "ci_low": -0.1255001839320375,
+      "ci_high": 0.6156020170728982,
       "early_weeks": 33,
       "late_weeks": 20
     },
@@ -98,12 +98,12 @@
     {
       "metric": "degree_centralization",
       "label": "degree centralisation",
-      "early_mean": 0.12565358811843483,
+      "early_mean": 0.12565359169321094,
       "late_mean": 0.11938991254651102,
-      "difference": -0.00626367557192381,
-      "percent_change": -4.984876011674239,
+      "difference": -0.006263679146699924,
+      "percent_change": -4.984878714802667,
       "p_value": 0.1166774491584707,
-      "ci_low": -0.04191331262190437,
+      "ci_low": -0.0419133197714566,
       "ci_high": 0.03308808939080587,
       "early_weeks": 33,
       "late_weeks": 20
@@ -120,34 +120,99 @@
       "ci_high": 0.02956316166682845,
       "early_weeks": 33,
       "late_weeks": 20
+    },
+    {
+      "metric": "transitivity",
+      "label": "global clustering (transitivity)",
+      "early_mean": 0.04857098239155235,
+      "late_mean": 0.060904234501504596,
+      "difference": 0.012333252109952245,
+      "percent_change": 25.392222892525417,
+      "p_value": 0.023442175283602176,
+      "ci_low": 0.0006587402839548017,
+      "ci_high": 0.023424514892085295,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "degree_assortativity",
+      "label": "degree assortativity",
+      "early_mean": -0.31280938207538567,
+      "late_mean": -0.29980200891818604,
+      "difference": 0.013007373157199631,
+      "percent_change": -4.1582426559267684,
+      "p_value": 0.6398492378956886,
+      "ci_low": -0.030037392272490557,
+      "ci_high": 0.054862492174275405,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "max_k_core",
+      "label": "maximum k-core",
+      "early_mean": 10.424242424242424,
+      "late_mean": 10.15,
+      "difference": -0.2742424242424235,
+      "percent_change": -2.6308139534883654,
+      "p_value": 0.8740721043662653,
+      "ci_low": -1.5424621212121217,
+      "ci_high": 0.9090909090909083,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "degree_gini",
+      "label": "degree inequality (Gini)",
+      "early_mean": 0.6548837805936919,
+      "late_mean": 0.655145066521448,
+      "difference": 0.00026128592775609416,
+      "percent_change": 0.03989806061759884,
+      "p_value": 0.38342864221371153,
+      "ci_low": -0.014031106903893278,
+      "ci_high": 0.013511930588005308,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "reciprocity",
+      "label": "reciprocity of internal ties",
+      "early_mean": 0.08280280046141579,
+      "late_mean": 0.11373213281273153,
+      "difference": 0.030929332351315744,
+      "percent_change": 37.35300277160083,
+      "p_value": 0.0005424644516932903,
+      "ci_low": 0.016326876478166965,
+      "ci_high": 0.04445547183202791,
+      "early_weeks": 33,
+      "late_weeks": 20
     }
   ],
   "robustness": [
     {
       "split": "2001-06-01",
-      "difference": -2398.74633431085,
-      "percent_change": -49.33984625114645,
-      "p_value": 4.741055528215271e-06,
-      "ci_low": -3077.031818181818,
-      "ci_high": -1634.7857404692097,
+      "difference": 0.006008687187630771,
+      "percent_change": 6.605876127362754,
+      "p_value": 0.8638427272271648,
+      "ci_low": -0.006752870532875894,
+      "ci_high": 0.019379792315645048,
       "same_direction": true
     },
     {
       "split": "2001-08-15",
-      "difference": -1053.4818181818182,
-      "percent_change": -27.31929841105191,
-      "p_value": 0.027028758689219272,
-      "ci_low": -2029.4,
-      "ci_high": -6.762007575758114,
+      "difference": 0.030929332351315744,
+      "percent_change": 37.35300277160083,
+      "p_value": 0.0005424644516932903,
+      "ci_low": 0.016326876478166965,
+      "ci_high": 0.04445547183202791,
       "same_direction": true
     },
     {
       "split": "2001-10-01",
-      "difference": -209.18315018315025,
-      "percent_change": -5.9530237862428015,
-      "p_value": 0.5383469390626834,
-      "ci_low": -1378.5396978021981,
-      "ci_high": 912.6988553113544,
+      "difference": 0.04504085101173938,
+      "percent_change": 54.54428550016881,
+      "p_value": 5.382629436364349e-06,
+      "ci_low": 0.03111519217239122,
+      "ci_high": 0.05811806530807833,
       "same_direction": true
     }
   ],
@@ -161,7 +226,12 @@
       "avg_degree": 6.183810709838107,
       "largest_component_share": 0.9955168119551682,
       "degree_centralization": 0.12183851659982486,
-      "avg_clustering": 0.2511230809249883
+      "avg_clustering": 0.2511230809249883,
+      "transitivity": 0.08296774999124427,
+      "degree_assortativity": -0.2523389107312115,
+      "max_k_core": 18.0,
+      "degree_gini": 0.6900574232161857,
+      "reciprocity": 0.13966731604975274
     },
     {
       "month": "2001-02",
@@ -172,7 +242,12 @@
       "avg_degree": 6.311399443929564,
       "largest_component_share": 0.9935125115848007,
       "degree_centralization": 0.11446523244001718,
-      "avg_clustering": 0.23527938994033576
+      "avg_clustering": 0.23527938994033576,
+      "transitivity": 0.07937506081541305,
+      "degree_assortativity": -0.2754632208590375,
+      "max_k_core": 18.0,
+      "degree_gini": 0.7020646972845636,
+      "reciprocity": 0.1268051162151011
     },
     {
       "month": "2001-03",
@@ -183,7 +258,12 @@
       "avg_degree": 7.467671366067088,
       "largest_component_share": 0.9985415653864852,
       "degree_centralization": 0.09888890307944535,
-      "avg_clustering": 0.2931957463146707
+      "avg_clustering": 0.2931957463146707,
+      "transitivity": 0.09878563010765384,
+      "degree_assortativity": -0.268702186174419,
+      "max_k_core": 18.0,
+      "degree_gini": 0.6997380685234187,
+      "reciprocity": 0.15061401396580784
     },
     {
       "month": "2001-04",
@@ -194,18 +274,28 @@
       "avg_degree": 6.819750367107195,
       "largest_component_share": 0.9977973568281938,
       "degree_centralization": 0.1085730412809822,
-      "avg_clustering": 0.252225336652809
+      "avg_clustering": 0.252225336652809,
+      "transitivity": 0.07687731650354239,
+      "degree_assortativity": -0.2667206854737529,
+      "max_k_core": 17.0,
+      "degree_gini": 0.7123328987410181,
+      "reciprocity": 0.14434122465288182
     },
     {
       "month": "2001-05",
       "messages": 23620.0,
       "active_nodes": 7461.0,
-      "edges": 31032.0,
-      "density": 0.0011150745269503295,
-      "avg_degree": 8.318455971049458,
+      "edges": 31031.0,
+      "density": 0.0011150385938964833,
+      "avg_degree": 8.318187910467765,
       "largest_component_share": 0.9958450609837823,
-      "degree_centralization": 0.09341398752860589,
-      "avg_clustering": 0.22340447072842362
+      "degree_centralization": 0.09341402347129456,
+      "avg_clustering": 0.22340447072842362,
+      "transitivity": 0.05344071949363414,
+      "degree_assortativity": -0.26688084840753756,
+      "max_k_core": 19.0,
+      "degree_gini": 0.7268636349145319,
+      "reciprocity": 0.11091833318114024
     },
     {
       "month": "2001-06",
@@ -216,7 +306,12 @@
       "avg_degree": 6.734567901234568,
       "largest_component_share": 0.9970605526161082,
       "degree_centralization": 0.12972583354896916,
-      "avg_clustering": 0.23328913454822842
+      "avg_clustering": 0.23328913454822842,
+      "transitivity": 0.044050051590516,
+      "degree_assortativity": -0.213108143130518,
+      "max_k_core": 17.0,
+      "degree_gini": 0.7102932503868008,
+      "reciprocity": 0.09210142815505684
     },
     {
       "month": "2001-07",
@@ -227,7 +322,12 @@
       "avg_degree": 5.75711743772242,
       "largest_component_share": 0.9959964412811388,
       "degree_centralization": 0.05458332033862478,
-      "avg_clustering": 0.24134973999555953
+      "avg_clustering": 0.24134973999555953,
+      "transitivity": 0.08715161513675156,
+      "degree_assortativity": -0.34432669884983313,
+      "max_k_core": 14.0,
+      "degree_gini": 0.6987291301294415,
+      "reciprocity": 0.10830958123218593
     },
     {
       "month": "2001-08",
@@ -238,7 +338,12 @@
       "avg_degree": 6.191164972634871,
       "largest_component_share": 0.9970680218921032,
       "degree_centralization": 0.18009168093566394,
-      "avg_clustering": 0.254036909194772
+      "avg_clustering": 0.254036909194772,
+      "transitivity": 0.057193730783238805,
+      "degree_assortativity": -0.15150796919440443,
+      "max_k_core": 16.0,
+      "degree_gini": 0.6995159789258465,
+      "reciprocity": 0.1127331228028362
     },
     {
       "month": "2001-09",
@@ -249,7 +354,12 @@
       "avg_degree": 6.138117399789821,
       "largest_component_share": 0.997748085872992,
       "degree_centralization": 0.1306491203622905,
-      "avg_clustering": 0.18073720495596973
+      "avg_clustering": 0.18073720495596973,
+      "transitivity": 0.04525618092975489,
+      "degree_assortativity": -0.2167114104285108,
+      "max_k_core": 18.0,
+      "degree_gini": 0.7194769469815131,
+      "reciprocity": 0.12440937657690719
     },
     {
       "month": "2001-10",
@@ -260,7 +370,12 @@
       "avg_degree": 8.580512073777454,
       "largest_component_share": 0.9978157990535129,
       "degree_centralization": 0.09837575431555107,
-      "avg_clustering": 0.2477901542419963
+      "avg_clustering": 0.2477901542419963,
+      "transitivity": 0.08887917860404108,
+      "degree_assortativity": -0.19562402053889025,
+      "max_k_core": 20.0,
+      "degree_gini": 0.7225888389228886,
+      "reciprocity": 0.19035188739603326
     },
     {
       "month": "2001-11",
@@ -271,7 +386,12 @@
       "avg_degree": 8.35682697622996,
       "largest_component_share": 0.9966832504145937,
       "degree_centralization": 0.10212126984624362,
-      "avg_clustering": 0.25893711875184044
+      "avg_clustering": 0.25893711875184044,
+      "transitivity": 0.09504366436804357,
+      "degree_assortativity": -0.20658149865103184,
+      "max_k_core": 19.0,
+      "degree_gini": 0.7205472965912952,
+      "reciprocity": 0.18713274973018348
     },
     {
       "month": "2001-12",
@@ -282,7 +402,12 @@
       "avg_degree": 6.0426652620489865,
       "largest_component_share": 0.9971029760337108,
       "degree_centralization": 0.059820058837331026,
-      "avg_clustering": 0.24672943246856566
+      "avg_clustering": 0.24672943246856566,
+      "transitivity": 0.11079428993085605,
+      "degree_assortativity": -0.32507281914724834,
+      "max_k_core": 13.0,
+      "degree_gini": 0.6956247389758266,
+      "reciprocity": 0.1833729216152019
     }
   ]
 }

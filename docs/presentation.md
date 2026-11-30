@@ -21,14 +21,13 @@ Argus reads communication metadata to show how organisations actually work. The 
 
 ## 4. Finding — 4 minutes
 
-Show `outputs/finding.md` and `outputs/monthly_network.png`.
+Show `outputs/finding.md` and `outputs/monthly_metrics.csv`.
 
-- Primary metric selected by the pre-declared rule.
-- Pre/post 15 August 2001.
-- Effect size, 95% bootstrap CI, Mann–Whitney p-value.
-- Three alternative splits.
-- Association, not causation.
-- Corpus limits: senior-staff archive, missing messages, aliases, external recipients.
+- Primary metric is **reciprocity of internal ties**, not message volume.
+- Pre/post 15 August 2001: 0.0828 → 0.1137, +37.4%, 95% CI [+0.0163, +0.0445], p=0.00054.
+- Transitivity +25.4% (p=0.023); density, average degree, k-core and Gini flat.
+- September/October rise; June split not significant. Association, not causation.
+- Volume fell 27.3% but is summer-confounded; it is a comparison, not the pitch.
 
 ## 5. Risk — 3 minutes
 
@@ -45,12 +44,12 @@ Show `outputs/risk_report.md`.
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.
 - What I would change with real customer data.
-- What I would do first at Physaric: formalise the flow model, extract a reference, ingest pilot data, test against the formalisation.
+- What I would do first at Physaric: formalise the flow model and graph vocabulary in Lean; keep Python as the empirical instrument.
 
 ## Likely questions
 
 - Why not use content? The brief forbids it; direct identifiers are already sensitive enough.
-- Why this finding? It is the largest significant change under the pre-declared rule, with the full table emitted.
+- Why this finding? Reciprocity is the largest significant change under the pre-declared rule; the full topology table and seasonal split are emitted.
 - Is it causal? No; observational weekly test.
 - Can you re-identify? Yes, likely, from behaviour; the risk report shows it and recommends aggregation/DP.
 - What would you do differently? Reviewed alias service, k-threshold/DP, connector provenance, DPIA.

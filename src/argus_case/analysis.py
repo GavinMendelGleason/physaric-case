@@ -19,6 +19,11 @@ LABELS = {
     "largest_component_share": "share of people in the largest connected component",
     "degree_centralization": "degree centralisation",
     "avg_clustering": "average local clustering",
+    "transitivity": "global clustering (transitivity)",
+    "degree_assortativity": "degree assortativity",
+    "max_k_core": "maximum k-core",
+    "degree_gini": "degree inequality (Gini)",
+    "reciprocity": "reciprocity of internal ties",
 }
 
 
@@ -36,6 +41,10 @@ def _direction(c: PeriodComparison) -> str:
         return "became more centralised" if c.difference > 0 else "became less centralised"
     if c.metric == "largest_component_share":
         return "became more concentrated" if c.difference > 0 else "became less concentrated"
+    if c.metric == "degree_assortativity":
+        return "became more assortative" if c.difference > 0 else "became less assortative"
+    if c.metric == "degree_gini":
+        return "became more unequal" if c.difference > 0 else "became more equal"
     return "rose" if c.difference > 0 else "fell"
 
 
@@ -132,29 +141,36 @@ def build_finding(weekly: pd.DataFrame, monthly: pd.DataFrame, out: str | Path) 
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "finding.json").write_text(json.dumps(payload, indent=2))
-    sign = "fell" if primary.percent_change < 0 else "rose"
     md = f"""# Finding
 
 ## Primary finding
 
-The **{label}** {direction} after the mid-August 2001 CEO transition: from **{primary.early_mean:,.3f}** in the weeks before 15 August to **{primary.late_mean:,.3f}** afterward — a change of **{primary.difference:+,.3f}** ({primary.percent_change:+.1f}%).
+The **{label}** {direction} after the mid-August 2001 CEO transition: from **{primary.early_mean:,.4f}** in the weeks before 15 August to **{primary.late_mean:,.4f}** afterward — a change of **{primary.difference:+,.4f}** ({primary.percent_change:+.1f}%).
 
-- 95% bootstrap CI for the difference: **[{primary.ci_low:+,.3f}, {primary.ci_high:+,.3f}]**
+- 95% bootstrap CI for the difference: **[{primary.ci_low:+,.4f}, {primary.ci_high:+,.4f}]**
 - Mann–Whitney p-value: **{primary.p_value:.4g}**
 - Weeks before/after: **{primary.early_n}/{primary.late_n}**
 - Confidence: **{confidence}** (observational, weekly snapshots; see limits)
 
-The direction is consistent with the organisation contracting and concentrating its internal communication after Skilling's departure and Lay's return, before the December bankruptcy. This is an association, not a causal claim.
+This is a change in the pattern of internal ties, not only a change in volume. It remains an association, not a causal claim.
 
 ## Supporting monthly view
 
 The monthly series is saved in `monthly_metrics.csv` and plotted in `monthly_network.png`.
 
-| Month | Messages | Active nodes | Edges | Density | Centralisation | Largest component |
-|---|---:|---:|---:|---:|---:|---:|
+| Month | Messages | Active nodes | Edges | Density | Reciprocity | Transitivity | Largest component |
+|---|---:|---:|---:|---:|---:|---:|---:|
 """
     for row in monthly.itertuples(index=False):
-        md += f"| {row.month} | {int(row.messages):,} | {int(row.active_nodes):,} | {int(row.edges):,} | {row.density:.4f} | {row.degree_centralization:.3f} | {row.largest_component_share:.1%} |\n"
+        md += f"| {row.month} | {int(row.messages):,} | {int(row.active_nodes):,} | {int(row.edges):,} | {row.density:.4f} | {row.reciprocity:.4f} | {row.transitivity:.4f} | {row.largest_component_share:.1%} |\n"
+    md += """
+## Volume caveat
+
+Internal message volume fell over the same period, but summer is a plausible
+confounder: the weekly series declines from June, before the August split. The
+topology report in `topology_report.md` gives the seasonal view and treats
+`messages` as a comparison, not the primary claim.
+"""
     md += f"""
 ## Robustness
 
@@ -164,7 +180,7 @@ The same metric at three alternative split dates:
 |---|---:|---:|---:|---|
 """
     for row in robustness_rows:
-        md += f"| {row['split']} | {row['difference']:+.3f} | {row['percent_change']:+.1f}% | {row['p_value']:.4g} | {row['same_direction']} |\n"
+        md += f"| {row['split']} | {row['difference']:+.4f} | {row['percent_change']:+.1f}% | {row['p_value']:.4g} | {row['same_direction']} |\n"
     md += """
 See `comparisons.csv` for all metrics and `finding.json` for the full payload. The finding should not be read as proof that the CEO change caused the network change.
 
@@ -173,6 +189,7 @@ See `comparisons.csv` for all metrics and `finding.json` for the full payload. T
 - The corpus is an incomplete archive of senior staff, not a census of Enron.
 - Missing messages, aliases and external recipients can bias degree and volume.
 - Weekly snapshots are descriptive; the p-value is a rank test, not a causal identification strategy.
+- Summer and late-year seasonality are shown, not fully adjusted away.
 - The finding is about the observed email network, not private meetings or all communication.
 """
     (out / "finding.md").write_text(md)

@@ -12,7 +12,13 @@ import pandas as pd
 
 from .analysis import build_finding
 from .ingest import ingest
-from .network import external_share, monthly_metrics, plot_monthly, weekly_metrics
+from .network import (
+    external_share,
+    monthly_metrics,
+    plot_monthly,
+    topology_report,
+    weekly_metrics,
+)
 from .pseudonyms import Pseudonymizer, load_or_create_key
 from .risk import build_risk_report
 
@@ -50,6 +56,9 @@ def main(argv: list[str] | None = None) -> int:
     external.to_csv(out / "external_share.csv", index=False)
     plot_monthly(monthly, out)
 
+    print("Writing topology report", file=sys.stderr)
+    topology_report(weekly, monthly, events, out)
+
     print("Writing finding", file=sys.stderr)
     finding = build_finding(weekly, monthly, out)
 
@@ -65,6 +74,10 @@ def main(argv: list[str] | None = None) -> int:
             "weekly_metrics.csv",
             "external_share.csv",
             "monthly_network.png",
+            "topology_report.md",
+            "topology_comparisons.csv",
+            "seasonal_topology.csv",
+            "edge_turnover.csv",
             "finding.md",
             "finding.json",
             "comparisons.csv",

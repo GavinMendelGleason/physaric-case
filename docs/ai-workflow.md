@@ -6,7 +6,8 @@ AI agents were used for:
 
 - scaffolding the Python package and CLI;
 - drafting the header allowlist and parser tests;
-- drafting the network metrics, risk checks and plots;
+- drafting the network and topology metrics, risk checks and plots;
+- drafting the Lean graph definitions, fixtures and invariant proofs;
 - reviewing the code for content leakage and raw-identifier output;
 - drafting the decision record, README and presentation outline.
 
@@ -25,6 +26,10 @@ The human-owned decisions were the data boundary, the header allowlist, the iden
 
 - The first header reader retained the full header block, including `Subject`. The sentinel test forced the allowlist filter to move into the read loop.
 - The first identity resolver merged too aggressively on single names. The rule was changed to require a multi-token name plus local-part token support within the same organisation root.
+- The first finding was raw volume. It fell, but the decline began in June, before the August split; summer is a plausible confounder. The finding was replaced with a topology result selected by the same pre-declared rule. Volume is retained as a caveated comparison.
+- The first topology graph included self-loops created when identity resolution merged two addresses of the same person; `nx.core_number` rejected the graph. Self-loops are now removed before every graph metric, while the messages remain in the edge table.
+- The first Lean `edgeCount` counted both stored orientations, so the triangle fixture reported six edges. The test caught it; the definition now counts an undirected edge once.
+- The first Lean package used `import Std`, which lacks `Finset`/`Fintype`. It now uses the same Nix `leanPackages` + mathlib + Lake-override setup as `../lean-llvm`.
 - The first risk view compared a mitigated fingerprint on a different, suppressed cohort with the unmitigated all-person view. The report now labels the cohorts and compares monthly vs quarterly activity on the same retained cohort; the minimum k remains 1.
 - The first finding framing implied causality. The output now says association, includes three alternative splits, and carries the p-value and CI.
 
@@ -36,3 +41,11 @@ uv run pytest
 ```
 
 The AI workflow is not a claim that the agents were correct. It is a claim that their output was constrained by tests, explicit rules and human review.
+
+## Lean scope
+
+`lean/` formalises finite simple undirected graphs, degree, total degree, average
+degree, density, directed graphs, reciprocal arcs and reciprocity, with proofs
+that degree is bounded, density is nonnegative and reciprocity is in `[0,1]`.
+Transitivity, k-core, assortativity and community structure remain empirical
+measures; the README says so rather than implying a full formalisation.

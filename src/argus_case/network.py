@@ -9,20 +9,28 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-import networkx as nx
 import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu
 
-METRICS = [
-    "messages",
-    "active_nodes",
-    "edges",
-    "density",
-    "avg_degree",
-    "largest_component_share",
-    "degree_centralization",
-    "avg_clustering",
+from .topology import (
+    METRICS,
+    TOPOLOGY_METRICS,
+    edge_turnover,
+    metrics_for_group,
+    write_topology_outputs,
+)
+
+__all__ = [
+    "METRICS",
+    "TOPOLOGY_METRICS",
+    "PeriodComparison",
+    "compare_periods",
+    "external_share",
+    "monthly_metrics",
+    "plot_monthly",
+    "topology_report",
+    "weekly_metrics",
 ]
 
 
@@ -40,44 +48,6 @@ class PeriodComparison:
     late_n: int
 
 
-def _graph_metrics(g: nx.Graph, message_count: int) -> dict[str, float]:
-    n = g.number_of_nodes()
-    m = g.number_of_edges()
-    if n == 0:
-        return {
-            "messages": float(message_count),
-            "active_nodes": 0,
-            "edges": 0,
-            "density": 0.0,
-            "avg_degree": 0.0,
-            "largest_component_share": 0.0,
-            "degree_centralization": 0.0,
-            "avg_clustering": 0.0,
-        }
-    degrees = dict(g.degree())
-    max_degree = max(degrees.values()) if degrees else 0
-    if n > 2:
-        centralization = sum(max_degree - d for d in degrees.values()) / ((n - 1) * (n - 2))
-    else:
-        centralization = 0.0
-    if m:
-        largest = max(len(c) for c in nx.connected_components(g)) / n
-        clustering = nx.average_clustering(g)
-    else:
-        largest = 0.0
-        clustering = 0.0
-    return {
-        "messages": float(message_count),
-        "active_nodes": float(n),
-        "edges": float(m),
-        "density": float(nx.density(g)) if n > 1 else 0.0,
-        "avg_degree": float(sum(degrees.values()) / n),
-        "largest_component_share": float(largest),
-        "degree_centralization": float(centralization),
-        "avg_clustering": float(clustering),
-    }
-
-
 def _internal_edges(events: pd.DataFrame) -> pd.DataFrame:
     return events.loc[events["internal_edge"]].copy()
 
@@ -88,14 +58,7 @@ def monthly_metrics(events: pd.DataFrame) -> pd.DataFrame:
     ev["month"] = ev["sent_at"].dt.strftime("%Y-%m")
     rows: list[dict[str, object]] = []
     for month, group in ev.groupby("month", sort=True):
-        messages = group["message_key"].nunique()
-        edge_counts = group.groupby(["sender_id", "recipient_id"], sort=False).size()
-        g = nx.Graph()
-        g.add_nodes_from(group["sender_id"].unique())
-        g.add_nodes_from(group["recipient_id"].unique())
-        g.add_weighted_edges_from((s, r, int(c)) for (s, r), c in edge_counts.items())
-        metrics = _graph_metrics(g, messages)
-        rows.append({"month": month, **metrics})
+        rows.append({"month": month, **metrics_for_group(group)})
     return pd.DataFrame(rows)
 
 
@@ -106,14 +69,7 @@ def weekly_metrics(events: pd.DataFrame) -> pd.DataFrame:
     ev["week"] = (ev["sent_at"] - pd.to_timedelta(ev["sent_at"].dt.day_of_week, unit="D")).dt.normalize()
     rows: list[dict[str, object]] = []
     for week, group in ev.groupby("week", sort=True):
-        messages = group["message_key"].nunique()
-        edge_counts = group.groupby(["sender_id", "recipient_id"], sort=False).size()
-        g = nx.Graph()
-        g.add_nodes_from(group["sender_id"].unique())
-        g.add_nodes_from(group["recipient_id"].unique())
-        g.add_weighted_edges_from((s, r, int(c)) for (s, r), c in edge_counts.items())
-        metrics = _graph_metrics(g, messages)
-        rows.append({"week": week, **metrics})
+        rows.append({"week": week, **metrics_for_group(group)})
     return pd.DataFrame(rows)
 
 
@@ -125,13 +81,18 @@ def _bootstrap_ci(values: np.ndarray, rng: np.random.Generator, n_boot: int = 20
     return (float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975)))
 
 
-def compare_periods(weekly: pd.DataFrame, split: str = "2001-07-01", seed: int = 7) -> list[PeriodComparison]:
+def compare_periods(
+    weekly: pd.DataFrame,
+    split: str = "2001-07-01",
+    seed: int = 7,
+    metrics: list[str] | None = None,
+) -> list[PeriodComparison]:
     split_ts = pd.Timestamp(split, tz="UTC")
     early = weekly.loc[weekly["week"] < split_ts]
     late = weekly.loc[weekly["week"] >= split_ts]
     rng = np.random.default_rng(seed)
     comparisons: list[PeriodComparison] = []
-    for metric in METRICS:
+    for metric in metrics or METRICS:
         a = early[metric].to_numpy(dtype=float)
         b = late[metric].to_numpy(dtype=float)
         if len(a) < 3 or len(b) < 3:
@@ -175,6 +136,41 @@ def external_share(events: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def topology_report(
+    weekly: pd.DataFrame,
+    monthly: pd.DataFrame,
+    events: pd.DataFrame,
+    out: str | Path,
+    split: str = "2001-08-15",
+) -> list[PeriodComparison]:
+    """Compare topology separately from the volume series."""
+    comparisons = compare_periods(weekly, split=split, metrics=TOPOLOGY_METRICS)
+    robustness: list[dict[str, object]] = []
+    for alt in ["2001-06-01", "2001-08-15", "2001-10-01"]:
+        alt_comps = compare_periods(
+            weekly,
+            split=alt,
+            metrics=["reciprocity", "transitivity"],
+        )
+        by_metric = {c.metric: c for c in alt_comps}
+        rec = by_metric.get("reciprocity")
+        trans = by_metric.get("transitivity")
+        if rec is None or trans is None:
+            continue
+        robustness.append(
+            {
+                "split": alt,
+                "reciprocity_change": rec.percent_change,
+                "reciprocity_p": rec.p_value,
+                "transitivity_change": trans.percent_change,
+                "transitivity_p": trans.p_value,
+            }
+        )
+    turnover = edge_turnover(events, freq="W")
+    write_topology_outputs(weekly, monthly, turnover, comparisons, out, robustness)
+    return comparisons
 
 
 def plot_monthly(monthly: pd.DataFrame, outdir: str | Path) -> None:
