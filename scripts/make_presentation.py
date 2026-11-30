@@ -331,32 +331,15 @@ def build() -> None:
     im, d = base(9)
     d.text((120, 80), "One candidate alarm: critical slowing", font=font(FB, 52), fill=FG)
     d.text((120, 150), "Variance and lag-1 autocorrelation of reciprocity before the event.", font=font(FR, 24), fill=MUTED)
-    d.text((140, 245), "Raw monthly reciprocity", font=font(FS, 30), fill=GREEN)
-    lines = [
-        ("2000 variance", "0.000140"),
-        ("2001 variance", "0.000468  (3.3×)"),
-        ("2000 lag-1 autocorrelation", "-0.565"),
-        ("2001 lag-1 autocorrelation", "+0.535"),
-    ]
-    y = 300
-    for label, value in lines:
-        d.text((160, y), label, font=font(FS, 23), fill=FG)
-        d.text((760, y), value, font=font(FR, 23), fill=MUTED)
-        y += 42
-    d.text((140, 510), "Weekly residual after trend + annual Fourier", font=font(FS, 30), fill=ORANGE)
-    lines2 = [
-        ("2000 residual variance", "0.000553"),
-        ("2001 residual variance", "0.000130  — lower"),
-        ("2000 residual lag-1", "+0.069"),
-        ("2001 residual lag-1", "+0.302"),
-    ]
-    y = 565
-    for label, value in lines2:
-        d.text((160, y), label, font=font(FS, 23), fill=FG)
-        d.text((760, y), value, font=font(FR, 23), fill=MUTED)
-        y += 42
-    d.text((120, 810), "Verdict: the raw variance signal does not survive seasonal adjustment.", font=font(FS, 25), fill=ORANGE)
-    d.text((120, 850), "Candidate only; not a predictor or alarm.", font=font(FR, 24), fill=MUTED)
+    d.text((120, 210), "Raw monthly: variance 0.000140 → 0.000468 (3.3×); lag −0.565 → +0.535", font=font(FS, 22), fill=GREEN)
+    d.text((120, 250), "Weekly residual: variance 0.000553 → 0.000130 (lower); lag +0.069 → +0.302", font=font(FS, 22), fill=ORANGE)
+    chart = OUT / "seasonal_adjusted.png"
+    if chart.exists():
+        img = Image.open(chart).convert("RGB")
+        img.thumbnail((1640, 500))
+        im.paste(img, (140, 315))
+    d.text((120, 850), "Verdict: the raw variance signal does not survive seasonal adjustment.", font=font(FS, 24), fill=ORANGE)
+    d.text((120, 890), "Candidate only; not a predictor or alarm.", font=font(FR, 23), fill=MUTED)
     slides.append(im)
 
     # 10

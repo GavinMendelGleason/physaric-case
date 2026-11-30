@@ -35,6 +35,8 @@ Show the seasonally adjusted residual slide.
 
 ## 5. One candidate alarm: critical slowing — 3 minutes
 
+Show `outputs/seasonal_adjusted.png`.
+
 - Raw 2001 reciprocity variance `0.000468` vs 2000 `0.000140`; lag-1 `+0.535` vs `-0.565`.
 - Weekly trend/Fourier residual variance is lower in 2001: `0.000130` vs `0.000553`.
 - Residual lag-1 is higher (`+0.302` vs `+0.069`), but variance reverses.
