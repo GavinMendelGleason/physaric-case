@@ -1,0 +1,81 @@
+"""End-to-end header-only Enron pipeline."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import sys
+
+import pandas as pd
+
+from .analysis import build_finding
+from .ingest import ingest
+from .network import external_share, monthly_metrics, plot_monthly, weekly_metrics
+from .pseudonyms import Pseudonymizer, load_or_create_key
+from .risk import build_risk_report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--maildir", required=True, help="Path to Enron maildir")
+    parser.add_argument("--out", default="outputs", help="Output directory")
+    parser.add_argument(
+        "--key-file",
+        default="data/private/pseudonym.key",
+        help="HMAC key file. Generated on first run; keep it secret.",
+    )
+    parser.add_argument("--limit", type=int, default=None, help="Debug: cap files read")
+    args = parser.parse_args(argv)
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    key = load_or_create_key(args.key_file)
+    pseudo = Pseudonymizer(key)
+
+    print(f"Ingesting headers from {args.maildir}", file=sys.stderr)
+    events, stats = ingest(args.maildir, pseudo, limit=args.limit)
+    if events.empty:
+        print("No events extracted", file=sys.stderr)
+        return 2
+    events.to_parquet(out / "events.parquet", index=False)
+
+    print("Building monthly/weekly network views", file=sys.stderr)
+    monthly = monthly_metrics(events)
+    weekly = weekly_metrics(events)
+    external = external_share(events)
+    monthly.to_csv(out / "monthly_metrics.csv", index=False)
+    weekly.to_csv(out / "weekly_metrics.csv", index=False)
+    external.to_csv(out / "external_share.csv", index=False)
+    plot_monthly(monthly, out)
+
+    print("Writing finding", file=sys.stderr)
+    finding = build_finding(weekly, monthly, out)
+
+    print("Writing risk assessment", file=sys.stderr)
+    build_risk_report(events, out / "risk_report.md")
+
+    summary = {
+        "ingest": asdict(stats),
+        "finding": finding["primary"],
+        "outputs": [
+            "events.parquet",
+            "monthly_metrics.csv",
+            "weekly_metrics.csv",
+            "external_share.csv",
+            "monthly_network.png",
+            "finding.md",
+            "finding.json",
+            "comparisons.csv",
+            "risk_report.md",
+        ],
+    }
+    (out / "summary.json").write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary["finding"], indent=2))
+    print(f"\nOutputs: {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

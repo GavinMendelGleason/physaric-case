@@ -1,0 +1,288 @@
+{
+  "split": "2001-08-15",
+  "event": "Jeff Skilling resigned as CEO and Kenneth Lay returned in mid-August 2001",
+  "primary": {
+    "metric": "messages",
+    "label": "internal message volume",
+    "early_mean": 3856.181818181818,
+    "late_mean": 2802.7,
+    "difference": -1053.4818181818182,
+    "percent_change": -27.31929841105191,
+    "p_value": 0.027028758689219272,
+    "ci_low": -2029.4,
+    "ci_high": -6.762007575758114,
+    "confidence": "moderate",
+    "direction": "fell",
+    "weeks_before": 33,
+    "weeks_after": 20
+  },
+  "comparisons": [
+    {
+      "metric": "messages",
+      "label": "internal message volume",
+      "early_mean": 3856.181818181818,
+      "late_mean": 2802.7,
+      "difference": -1053.4818181818182,
+      "percent_change": -27.31929841105191,
+      "p_value": 0.027028758689219272,
+      "ci_low": -2029.4,
+      "ci_high": -6.762007575758114,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "active_nodes",
+      "label": "active internal participants",
+      "early_mean": 2700.151515151515,
+      "late_mean": 3210.2,
+      "difference": 510.0484848484848,
+      "percent_change": 18.889624600190785,
+      "p_value": 0.11667007860216481,
+      "ci_low": -147.81212121212138,
+      "ci_high": 1157.5792045454536,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "edges",
+      "label": "distinct internal communication ties",
+      "early_mean": 5975.69696969697,
+      "late_mean": 7788.45,
+      "difference": 1812.7530303030298,
+      "percent_change": 30.33542429436403,
+      "p_value": 0.20877766894813266,
+      "ci_low": -103.82969696969674,
+      "ci_high": 3711.6783333333333,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "density",
+      "label": "internal network density",
+      "early_mean": 0.0016811013335003486,
+      "late_mean": 0.001748055297837725,
+      "difference": 6.695396433737647e-05,
+      "percent_change": 3.9827441096585496,
+      "p_value": 0.15500355156508108,
+      "ci_low": -0.0002958271482276842,
+      "ci_high": 0.0005040725660193736,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "avg_degree",
+      "label": "average internal degree",
+      "early_mean": 4.338378454024927,
+      "late_mean": 4.583881654751304,
+      "difference": 0.2455032007263771,
+      "percent_change": 5.658870090012819,
+      "p_value": 0.16593648522819726,
+      "ci_low": -0.12551452986772427,
+      "ci_high": 0.6156016492283933,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "largest_component_share",
+      "label": "share of people in the largest connected component",
+      "early_mean": 0.9900872816635821,
+      "late_mean": 0.9934823705989209,
+      "difference": 0.003395088935338797,
+      "percent_change": 0.3429080443932418,
+      "p_value": 0.0017565794953792518,
+      "ci_low": -0.0030423531463469127,
+      "ci_high": 0.00923264840998645,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "degree_centralization",
+      "label": "degree centralisation",
+      "early_mean": 0.12565358811843483,
+      "late_mean": 0.11938991254651102,
+      "difference": -0.00626367557192381,
+      "percent_change": -4.984876011674239,
+      "p_value": 0.1166774491584707,
+      "ci_low": -0.04191331262190437,
+      "ci_high": 0.03308808939080587,
+      "early_weeks": 33,
+      "late_weeks": 20
+    },
+    {
+      "metric": "avg_clustering",
+      "label": "average local clustering",
+      "early_mean": 0.20020988508397808,
+      "late_mean": 0.20906609794690936,
+      "difference": 0.008856212862931284,
+      "percent_change": 4.42346433554794,
+      "p_value": 0.6530275885123809,
+      "ci_low": -0.01003639599986052,
+      "ci_high": 0.02956316166682845,
+      "early_weeks": 33,
+      "late_weeks": 20
+    }
+  ],
+  "robustness": [
+    {
+      "split": "2001-06-01",
+      "difference": -2398.74633431085,
+      "percent_change": -49.33984625114645,
+      "p_value": 4.741055528215271e-06,
+      "ci_low": -3077.031818181818,
+      "ci_high": -1634.7857404692097,
+      "same_direction": true
+    },
+    {
+      "split": "2001-08-15",
+      "difference": -1053.4818181818182,
+      "percent_change": -27.31929841105191,
+      "p_value": 0.027028758689219272,
+      "ci_low": -2029.4,
+      "ci_high": -6.762007575758114,
+      "same_direction": true
+    },
+    {
+      "split": "2001-10-01",
+      "difference": -209.18315018315025,
+      "percent_change": -5.9530237862428015,
+      "p_value": 0.5383469390626834,
+      "ci_low": -1378.5396978021981,
+      "ci_high": 912.6988553113544,
+      "same_direction": true
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2001-01",
+      "messages": 17805.0,
+      "active_nodes": 4015.0,
+      "edges": 12414.0,
+      "density": 0.0015405607149571766,
+      "avg_degree": 6.183810709838107,
+      "largest_component_share": 0.9955168119551682,
+      "degree_centralization": 0.12183851659982486,
+      "avg_clustering": 0.2511230809249883
+    },
+    {
+      "month": "2001-02",
+      "messages": 17161.0,
+      "active_nodes": 4316.0,
+      "edges": 13620.0,
+      "density": 0.0014626649927994356,
+      "avg_degree": 6.311399443929564,
+      "largest_component_share": 0.9935125115848007,
+      "degree_centralization": 0.11446523244001718,
+      "avg_clustering": 0.23527938994033576
+    },
+    {
+      "month": "2001-03",
+      "messages": 20731.0,
+      "active_nodes": 4114.0,
+      "edges": 15361.0,
+      "density": 0.0018156263958344489,
+      "avg_degree": 7.467671366067088,
+      "largest_component_share": 0.9985415653864852,
+      "degree_centralization": 0.09888890307944535,
+      "avg_clustering": 0.2931957463146707
+    },
+    {
+      "month": "2001-04",
+      "messages": 26391.0,
+      "active_nodes": 5448.0,
+      "edges": 18577.0,
+      "density": 0.0012520195276495678,
+      "avg_degree": 6.819750367107195,
+      "largest_component_share": 0.9977973568281938,
+      "degree_centralization": 0.1085730412809822,
+      "avg_clustering": 0.252225336652809
+    },
+    {
+      "month": "2001-05",
+      "messages": 23620.0,
+      "active_nodes": 7461.0,
+      "edges": 31032.0,
+      "density": 0.0011150745269503295,
+      "avg_degree": 8.318455971049458,
+      "largest_component_share": 0.9958450609837823,
+      "degree_centralization": 0.09341398752860589,
+      "avg_clustering": 0.22340447072842362
+    },
+    {
+      "month": "2001-06",
+      "messages": 11242.0,
+      "active_nodes": 6804.0,
+      "edges": 22911.0,
+      "density": 0.0009899408939048314,
+      "avg_degree": 6.734567901234568,
+      "largest_component_share": 0.9970605526161082,
+      "degree_centralization": 0.12972583354896916,
+      "avg_clustering": 0.23328913454822842
+    },
+    {
+      "month": "2001-07",
+      "messages": 7017.0,
+      "active_nodes": 4496.0,
+      "edges": 12942.0,
+      "density": 0.0012807825222964227,
+      "avg_degree": 5.75711743772242,
+      "largest_component_share": 0.9959964412811388,
+      "degree_centralization": 0.05458332033862478,
+      "avg_clustering": 0.24134973999555953
+    },
+    {
+      "month": "2001-08",
+      "messages": 6093.0,
+      "active_nodes": 5116.0,
+      "edges": 15837.0,
+      "density": 0.001210393934043963,
+      "avg_degree": 6.191164972634871,
+      "largest_component_share": 0.9970680218921032,
+      "degree_centralization": 0.18009168093566394,
+      "avg_clustering": 0.254036909194772
+    },
+    {
+      "month": "2001-09",
+      "messages": 6982.0,
+      "active_nodes": 6661.0,
+      "edges": 20443.0,
+      "density": 0.0009216392492176909,
+      "avg_degree": 6.138117399789821,
+      "largest_component_share": 0.997748085872992,
+      "degree_centralization": 0.1306491203622905,
+      "avg_clustering": 0.18073720495596973
+    },
+    {
+      "month": "2001-10",
+      "messages": 22470.0,
+      "active_nodes": 8241.0,
+      "edges": 35356.0,
+      "density": 0.0010413242807982346,
+      "avg_degree": 8.580512073777454,
+      "largest_component_share": 0.9978157990535129,
+      "degree_centralization": 0.09837575431555107,
+      "avg_clustering": 0.2477901542419963
+    },
+    {
+      "month": "2001-11",
+      "messages": 17628.0,
+      "active_nodes": 7236.0,
+      "edges": 30235.0,
+      "density": 0.0011550555599488543,
+      "avg_degree": 8.35682697622996,
+      "largest_component_share": 0.9966832504145937,
+      "degree_centralization": 0.10212126984624362,
+      "avg_clustering": 0.25893711875184044
+    },
+    {
+      "month": "2001-12",
+      "messages": 6168.0,
+      "active_nodes": 3797.0,
+      "edges": 11472.0,
+      "density": 0.0015918507012773935,
+      "avg_degree": 6.0426652620489865,
+      "largest_component_share": 0.9971029760337108,
+      "degree_centralization": 0.059820058837331026,
+      "avg_clustering": 0.24672943246856566
+    }
+  ]
+}

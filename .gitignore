@@ -1,0 +1,13 @@
+.venv/
+data/
+outputs/*
+!outputs/*.csv
+!outputs/*.md
+!outputs/*.json
+!outputs/*.png
+work/
+*.pyc
+__pycache__/
+.pytest_cache/
+.uv/
+.DS_Store
