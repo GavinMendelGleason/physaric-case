@@ -329,21 +329,34 @@ def build() -> None:
 
     # 9
     im, d = base(9)
-    d.text((120, 80), "Hypothesis portfolio", font=font(FB, 58), fill=FG)
-    d.text((120, 150), "Small pre-specified set; results, not a garden of forking paths.", font=font(FR, 25), fill=MUTED)
-    rows = [
-        ("H1  Seasonal / coverage", "Not event-specific; 2000 moves same way"),
-        ("H2  Direct vs broadcast", "Direct share up in both years; no unique shift"),
-        ("H3  Core / community", "Core Jaccard .286 vs .202 in 2000; overlap .157 vs .171"),
-        ("H4  Early warning", "Raw variance 3.3x; seasonally adjusted residual variance lower"),
-        ("H5  Reply threads", "Infeasible: 69 In-Reply-To / 104 References in 517k files"),
+    d.text((120, 80), "One candidate alarm: critical slowing", font=font(FB, 52), fill=FG)
+    d.text((120, 150), "Variance and lag-1 autocorrelation of reciprocity before the event.", font=font(FR, 24), fill=MUTED)
+    d.text((140, 245), "Raw monthly reciprocity", font=font(FS, 30), fill=GREEN)
+    lines = [
+        ("2000 variance", "0.000140"),
+        ("2001 variance", "0.000468  (3.3×)"),
+        ("2000 lag-1 autocorrelation", "-0.565"),
+        ("2001 lag-1 autocorrelation", "+0.535"),
     ]
-    y = 245
-    for label, verdict in rows:
-        d.text((140, y), label, font=font(FS, 27), fill=GREEN)
-        y = para(d, verdict, 720, y, 1080, font(FR, 25), FG) + 22
-    d.text((120, 790), "Seasonal adjustment removes the H4 variance signal; no hypothesis is an alarm.", font=font(FR, 24), fill=ORANGE)
-    d.text((120, 835), "No hypothesis reaches an event-specific predictive claim.", font=font(FR, 24), fill=MUTED)
+    y = 300
+    for label, value in lines:
+        d.text((160, y), label, font=font(FS, 23), fill=FG)
+        d.text((760, y), value, font=font(FR, 23), fill=MUTED)
+        y += 42
+    d.text((140, 510), "Weekly residual after trend + annual Fourier", font=font(FS, 30), fill=ORANGE)
+    lines2 = [
+        ("2000 residual variance", "0.000553"),
+        ("2001 residual variance", "0.000130  — lower"),
+        ("2000 residual lag-1", "+0.069"),
+        ("2001 residual lag-1", "+0.302"),
+    ]
+    y = 565
+    for label, value in lines2:
+        d.text((160, y), label, font=font(FS, 23), fill=FG)
+        d.text((760, y), value, font=font(FR, 23), fill=MUTED)
+        y += 42
+    d.text((120, 810), "Verdict: the raw variance signal does not survive seasonal adjustment.", font=font(FS, 25), fill=ORANGE)
+    d.text((120, 850), "Candidate only; not a predictor or alarm.", font=font(FR, 24), fill=MUTED)
     slides.append(im)
 
     # 10
@@ -465,7 +478,19 @@ def build() -> None:
 
     for i, slide in enumerate(slides, 1):
         slide.save(PNG_DIR / f"{i:02d}.png")
-    slides[0].save(DEST, save_all=True, append_images=slides[1:], resolution=144.0)
+
+    # Predictive cut: title, pre-event signal, blinded detector, dyad alarm,
+    # critical-slowing candidate, closing. The full deck is preserved separately.
+    selected_indices = [0, 3, 5, 7, 8, 14]
+    selected: list[Image.Image] = []
+    for new_number, index in enumerate(selected_indices, 1):
+        slide = slides[index].copy()
+        draw = ImageDraw.Draw(slide)
+        draw.rectangle([W - 180, H - 70, W, H], fill=BG)
+        draw.text((W - 140, H - 54), f"{new_number:02d}", font=font(FR, 22), fill=MUTED)
+        selected.append(slide)
+        slide.save(PNG_DIR / f"predictive-{new_number:02d}.png")
+    selected[0].save(DEST, save_all=True, append_images=selected[1:], resolution=144.0)
     print(DEST)
 
 
