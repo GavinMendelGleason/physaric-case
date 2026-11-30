@@ -38,8 +38,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 6. **Topology report.** Separate pre/post, seasonal and tie-turnover views, so a volume lull and a structural change are not conflated.
 7. **Small-world comparison.** Node-count-scaled pre/post graphs against matched random, ring-lattice and scale-free references, with sampled BFS path lengths and a small-world sigma. Exploratory, not a classification.
 8. **Seasonal placebo and blinded detector.** A no-crisis 2000 calendar gives the same summer-to-autumn direction; a label-free graph-only change-point score ranks August 2001 third, not first. The finding is descriptive, not event-specific.
-9. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
-10. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
+9. **Coverage/exposure controls.** A fixed active-person cohort removes joiners/leavers; an executive-exposure event study compares exposed and unexposed people with a 2000 placebo; degree-preserving configuration nulls test reciprocity/transitivity against degree alone.
+10. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
+11. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
 
 ## Deliverables
 
@@ -69,6 +70,14 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/blinded_changepoints.csv` | Label-free change-point scores |
 | `outputs/blinded.md` | Blinded-style detector report and caveats |
 | `outputs/blinded_changepoints.png` | Graph-only change-point score chart |
+| `outputs/fixed_cohort.csv` | Pre/post metrics with a fixed active-person cohort |
+| `outputs/fixed_cohort.md` | Fixed-cohort coverage control |
+| `outputs/exposure_event_study.csv` | Weekly messages per person, exposed vs unexposed |
+| `outputs/exposure_event_study.png` | 2000 placebo and 2001 exposure event-study plot |
+| `outputs/exposure_did.csv` | Simple exposure pre/post differences |
+| `outputs/exposure_study.md` | Exposure event-study caveats |
+| `outputs/degree_null.csv` | Degree-preserving null comparisons |
+| `outputs/degree_null.md` | Degree-null reading |
 | `outputs/topology_report.md` | Graph measures, seasonal and split-sensitivity view |
 | `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
 | `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |

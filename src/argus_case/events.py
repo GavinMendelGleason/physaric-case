@@ -17,6 +17,20 @@ EVENT_DATE = "2001-08-14"
 EVENT_WEEK = "2001-08-13"
 SPLIT_DATE = "2001-08-20"
 
+# Public Enron addresses used only transiently to define transition exposure.
+# They are never written to outputs; the event table carries booleans.
+EXECUTIVE_EMAILS = frozenset(
+    {
+        "kenneth.lay@enron.com",
+        "jeff.skilling@enron.com",
+        "jeffrey.skilling@enron.com",
+    }
+)
+
+
+def is_executive(email: str) -> bool:
+    return email.strip().lower() in EXECUTIVE_EMAILS
+
 
 def clean_weekly(weekly: pd.DataFrame) -> pd.DataFrame:
     """Drop the event-containing weekly bucket from a pre/post comparison."""

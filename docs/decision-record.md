@@ -25,7 +25,7 @@ One command: `./run.sh`.
 
 **Content never enters the system.** The reader stops at the first blank line and only keeps allowed header fields. `Subject`, `X-Folder`, `X-Origin`, `X-FileName`, `Content-Type`, MIME encoding headers and the body are discarded as they are read. A sentinel-body test in `tests/test_headers.py` proves the body is not read.
 
-Direct identifiers still enter transiently for identity resolution and pseudonymisation: names, email addresses, message IDs. They are not written to `outputs/`. The HMAC key is stored in `data/private/pseudonym.key`, outside outputs, mode 0600.
+Direct identifiers still enter transiently for identity resolution and pseudonymisation: names, email addresses, message IDs. Executive addresses are also used transiently to mark exposure; the event table stores only booleans, never the addresses. Raw identifiers are not written to `outputs/`. The HMAC key is stored in `data/private/pseudonym.key`, outside outputs, mode 0600.
 
 Trade-off: strict header-only parsing means no content-based entity resolution or topic analysis. That is deliberate: the brief forbids content.
 

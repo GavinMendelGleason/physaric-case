@@ -9,6 +9,7 @@ from typing import Iterable
 
 import pandas as pd
 
+from .events import is_executive
 from .headers import HeaderError, HeaderRecord, email_domain, is_internal_email, parse_headers
 from .identities import IdentityResolver, IdentityStats, org_root
 from .pseudonyms import Pseudonymizer
@@ -105,6 +106,8 @@ def ingest(maildir: str | Path, pseudonymizer: Pseudonymizer, limit: int | None 
                     "sender_internal": sender_internal,
                     "recipient_internal": recipient_internal,
                     "internal_edge": sender_internal and recipient_internal,
+                    "sender_exec": is_executive(sender_email),
+                    "recipient_exec": is_executive(recipient_email),
                 }
             )
 

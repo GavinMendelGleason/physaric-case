@@ -26,6 +26,7 @@ from .placebo import build_placebo
 from .pseudonyms import Pseudonymizer, load_or_create_key
 from .risk import build_risk_report
 from .smallworld import build_smallworld
+from .study import degree_null, exposure_event_study, fixed_cohort
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -68,6 +69,11 @@ def main(argv: list[str] | None = None) -> int:
     build_placebo(monthly_long, out)
     build_blinded(monthly_long, out)
 
+    print("Writing fixed-cohort, exposure and degree-null controls", file=sys.stderr)
+    fixed_cohort(events, out)
+    exposure_event_study(events, out)
+    degree_null(events, out)
+
     print("Writing topology report", file=sys.stderr)
     topology_report(weekly, monthly, events, out)
 
@@ -92,6 +98,14 @@ def main(argv: list[str] | None = None) -> int:
             "blinded_changepoints.csv",
             "blinded.md",
             "blinded_changepoints.png",
+            "fixed_cohort.csv",
+            "fixed_cohort.md",
+            "exposure_event_study.csv",
+            "exposure_event_study.png",
+            "exposure_did.csv",
+            "exposure_study.md",
+            "degree_null.csv",
+            "degree_null.md",
             "weekly_metrics.csv",
             "external_share.csv",
             "monthly_network.png",

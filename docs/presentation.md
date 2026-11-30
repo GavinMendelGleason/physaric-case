@@ -48,7 +48,16 @@ Show `outputs/blinded.md` and `outputs/blinded_changepoints.png`.
 - August ranks third; a no-crisis July 2000 is in the top five.
 - Post-hoc, not a prospective predictor; deep forecasting is not defensible with this sample.
 
-## 7. Topology evidence — 2 minutes
+## 7. Controls — 2 minutes
+
+Show `outputs/fixed_cohort.md`, `outputs/exposure_study.md`, `outputs/degree_null.md`.
+
+- Fixed cohort: reciprocity +27.2% (p=0.009), transitivity +28.2% (p=0.013).
+- 2000 exposed per-person messages +4.06 vs +0.11 unexposed; 2001 +0.09 vs -0.04.
+- Degree-preserving null z is large in both periods; the structure is unusual, but not event-specific.
+- Reading: coverage control survives; event-specific exposure does not.
+
+## 8. Topology evidence — 2 minutes
 
 Show `outputs/topology_report.md`.
 
@@ -57,7 +66,7 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 8. Small-world comparison — 2 minutes
+## 9. Small-world comparison — 2 minutes
 
 Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 
@@ -66,7 +75,7 @@ Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 - Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
 - `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
 
-## 9. Risk — 3 minutes
+## 10. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -76,7 +85,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 10. Trade-offs and next steps — 1 minute
+## 11. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.
