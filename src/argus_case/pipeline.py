@@ -13,6 +13,7 @@ import pandas as pd
 from .analysis import build_finding
 from .blinded import build_blinded
 from .dyad import build_dyad_study
+from .hypotheses import core_community, directness_study, early_warning, write_hypothesis_results
 from .ingest import ingest
 from .network import (
     external_share,
@@ -76,6 +77,12 @@ def main(argv: list[str] | None = None) -> int:
     degree_null(events, out)
     build_dyad_study(events, out)
 
+    print("Running hypothesis portfolio", file=sys.stderr)
+    directness, _ = directness_study(events, out)
+    core = core_community(events, out)
+    early = early_warning(monthly_long, out)
+    write_hypothesis_results(directness, core, early, out / "hypotheses.md")
+
     print("Writing topology report", file=sys.stderr)
     topology_report(weekly, monthly, events, out)
 
@@ -114,6 +121,15 @@ def main(argv: list[str] | None = None) -> int:
             "dyad_did.csv",
             "dyad_pre_event.csv",
             "dyad_study.md",
+            "directness_event_study.csv",
+            "directness_event_study.png",
+            "directness_did.csv",
+            "directness.md",
+            "core_community.csv",
+            "core_community.md",
+            "early_warning.csv",
+            "early_warning.md",
+            "hypotheses.md",
             "weekly_metrics.csv",
             "external_share.csv",
             "monthly_network.png",

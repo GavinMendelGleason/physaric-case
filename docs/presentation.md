@@ -66,7 +66,17 @@ Show `outputs/dyad_study.md` and `outputs/dyad_event_study.png`.
 - 2001 inner turn-taking rises after the event, but 2000 inner also moves.
 - No pre-event break uniquely identifies 2001; this is the closest dyad-level test and it does not produce an alarm.
 
-## 9. Topology evidence — 2 minutes
+## 9. Hypothesis portfolio — 1 minute
+
+Show `outputs/hypotheses.md` and the individual reports.
+
+- H1 seasonal/coverage: not event-specific.
+- H2 direct vs broadcast: both years direct share rises; no unique shift.
+- H3 core/community: core Jaccard `.286`, community overlap `.157`; composition changed.
+- H4 early warning: 2001 pre-event reciprocity variance `3.3x` 2000; lag-1 `+0.54` vs `−0.57`; candidate only.
+- H5 reply threads: not testable; `In-Reply-To` is sparse and not in the allowlist.
+
+## 10. Topology evidence — 2 minutes
 
 Show `outputs/topology_report.md`.
 
@@ -75,7 +85,7 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 10. Small-world comparison — 2 minutes
+## 11. Small-world comparison — 2 minutes
 
 Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 
@@ -84,7 +94,7 @@ Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 - Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
 - `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
 
-## 11. Risk — 3 minutes
+## 12. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -94,7 +104,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 12. Trade-offs and next steps — 1 minute
+## 13. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.

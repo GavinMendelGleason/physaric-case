@@ -336,6 +336,25 @@ def build() -> None:
 
     # 9
     im, d = base(9)
+    d.text((120, 80), "Hypothesis portfolio", font=font(FB, 58), fill=FG)
+    d.text((120, 150), "Small pre-specified set; results, not a garden of forking paths.", font=font(FR, 25), fill=MUTED)
+    rows = [
+        ("H1  Seasonal / coverage", "Not event-specific; 2000 moves same way"),
+        ("H2  Direct vs broadcast", "Direct share up in both years; no unique shift"),
+        ("H3  Core / community", "Core Jaccard .286; overlap .157; composition changed"),
+        ("H4  Early warning", "2001 reciprocity variance 3.3x; lag-1 +.54 vs -.57"),
+        ("H5  Reply threads", "Not testable: In-Reply-To sparse / not allowed"),
+    ]
+    y = 245
+    for label, verdict in rows:
+        d.text((140, y), label, font=font(FS, 27), fill=GREEN)
+        y = para(d, verdict, 720, y, 1080, font(FR, 25), FG) + 22
+    d.text((120, 790), "Only H4 remains a candidate alarm; seven monthly points, no threshold test.", font=font(FR, 24), fill=ORANGE)
+    d.text((120, 835), "No hypothesis reaches an event-specific predictive claim.", font=font(FR, 24), fill=MUTED)
+    slides.append(im)
+
+    # 10
+    im, d = base(10)
     d.text((120, 80), "Topology, not just volume", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Reciprocity and closure rose; density and size controls stayed flat.", font=font(FR, 27), fill=MUTED)
     seasonal = seasonal_chart()
@@ -353,8 +372,8 @@ def build() -> None:
     d.text((110, 815), "June placebo is not significant; event timing is not a clean experiment.", font=font(FS, 23), fill=ORANGE)
     slides.append(im)
 
-    # 10
-    im, d = base(10)
+    # 11
+    im, d = base(11)
     d.text((120, 80), "Small-world? Compare, don't name", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Pre/post graphs versus matched random, lattice and scale-free references.", font=font(FR, 27), fill=MUTED)
     chart = OUT / "smallworld.png"
@@ -365,8 +384,8 @@ def build() -> None:
     d.text((120, 900), "Sampled BFS paths; sparse induced subgraphs; exploratory, not a causal comparison.", font=font(FR, 23), fill=MUTED)
     slides.append(im)
 
-    # 11
-    im, d = base(11)
+    # 12
+    im, d = base(12)
     d.text((120, 80), "Risk: pseudonyms are not anonymity", font=font(FB, 58), fill=FG)
     d.text((120, 155), "The network is a behavioural fingerprint. Test it, report it, mitigate it.", font=font(FR, 27), fill=MUTED)
     d.rounded_rectangle([120, 250, 900, 760], radius=22, fill=PANEL, outline=BORDER, width=2)
@@ -393,8 +412,8 @@ def build() -> None:
         y = para(d, "— " + t, 1010, y, 730, font(FR, 25), FG) + 18
     slides.append(im)
 
-    # 12
-    im, d = base(12)
+    # 13
+    im, d = base(13)
     d.text((120, 80), "Limits and trade-offs", font=font(FB, 58), fill=FG)
     items = [
         ("Corpus", "Senior-staff archive, not a census. Missing messages and aliases."),
@@ -410,8 +429,8 @@ def build() -> None:
         y = para(d, body, 400, y, 1350, font(FR, 27), FG) + 30
     slides.append(im)
 
-    # 13
-    im, d = base(13)
+    # 14
+    im, d = base(14)
     d.text((120, 80), "What I would do at Physaric", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Formalise the flow model; test the data against it.", font=font(FR, 27), fill=MUTED)
     left = [
@@ -439,8 +458,8 @@ def build() -> None:
     d.text((120, 840), "Data is not proved. The model is proved; the data is checked against it.", font=font(FS, 31), fill=FG)
     slides.append(im)
 
-    # 14
-    im, d = base(14)
+    # 15
+    im, d = base(15)
     d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
     d.text((120, 285), "A graph finding with evidence.", font=font(FB, 74), fill=GREEN)
     d.text((120, 390), "A risk assessment that says what it cannot protect.", font=font(FB, 50), fill=FG)
