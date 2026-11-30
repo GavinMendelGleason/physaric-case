@@ -251,25 +251,17 @@ def build() -> None:
 
     # 4
     im, d = base(4)
-    d.text((120, 80), "What the evidence supports", font=font(FB, 56), fill=FG)
-    if primary:
-        metric = primary.get("metric", "reciprocity")
-        label = primary.get("label", metric)
-        fmt = lambda v: f"{v:,.4f}" if abs(v) < 10 else f"{v:,.2f}"
-        d.text((120, 150), f"{label} (weekly mean): descriptive, not event-specific", font=font(FR, 25), fill=MUTED)
-        d.text((120, 220), f"{fmt(primary.get('early_mean', 0))} → {fmt(primary.get('late_mean', 0))}", font=font(FB, 54), fill=FG)
-        d.text((120, 292), f"{primary.get('percent_change', 0):+.1f}%", font=font(FB, 50), fill=ORANGE)
-        d.text((120, 365), f"95% CI [{primary.get('ci_low', 0):+.4f}, {primary.get('ci_high', 0):+.4f}] · p={primary.get('p_value', 1):.3g}", font=font(FR, 24), fill=MUTED)
-        d.text((120, 420), "Within-year confidence: high", font=font(FS, 26), fill=GREEN)
-        d.text((120, 458), "Event-specific: not supported", font=font(FS, 26), fill=ORANGE)
-        para(d, "Fixed cohort: reciprocity +27.2% (p=.009), transitivity +28.2% (p=.013). 2000 no-crisis reciprocity .118→.137; blinded detector ranks August third. No event-specific predictor.", 120, 520, 760, font(FR, 22), MUTED)
-    else:
-        d.text((120, 230), "Insufficient weekly data for a finding.", font=font(FS, 34), fill=ORANGE)
-    chart = finding_chart(primary.get("metric", "reciprocity") if primary else "reciprocity")
-    if chart:
+    d.text((120, 80), "The signal starts before the event", font=font(FB, 54), fill=FG)
+    d.text((120, 150), "Monthly residuals after removing trend and annual seasonality; fit through July 2001.", font=font(FR, 24), fill=MUTED)
+    chart = ROOT / "docs" / "slides" / "05-seasonal-preview.png"
+    if not chart.exists():
+        chart = OUT / "seasonal_adjusted.png"
+    if chart.exists():
         img = Image.open(chart).convert("RGB")
-        img.thumbnail((900, 520))
-        im.paste(img, (930, 250))
+        img.thumbnail((1540, 740))
+        im.paste(img, (170, 220))
+    d.text((160, 990), "Messages, active nodes, ties and reciprocity are below trend before 14 August; reciprocity recovers afterward.", font=font(FR, 21), fill=MUTED)
+    d.text((160, 1025), "2000 shows a similar summer dip. The pre-event decline is not a unique event alarm.", font=font(FS, 21), fill=ORANGE)
     slides.append(im)
 
     # 5
@@ -462,7 +454,7 @@ def build() -> None:
     # 15
     im, d = base(15)
     d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
-    d.text((120, 285), "A descriptive graph change.", font=font(FB, 74), fill=GREEN)
+    d.text((120, 285), "A pre-event decline.", font=font(FB, 74), fill=GREEN)
     d.text((120, 380), "A failed event-specific predictor.", font=font(FB, 58), fill=ORANGE)
     d.text((120, 470), "A risk assessment that says what it cannot protect.", font=font(FB, 42), fill=FG)
     d.text((120, 570), "One command. Tests included. No raw identifiers in outputs.", font=font(FR, 30), fill=MUTED)

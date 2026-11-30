@@ -19,14 +19,14 @@ Argus reads communication metadata to show how organisations actually work. The 
 - Internal graph: `enron.com` and subdomains.
 - Deduplicate by message key; remove self-edges; UTC; 2001.
 
-## 4. What the evidence supports — 4 minutes
+## 4. Pre-event signal — 4 minutes
 
-Show `outputs/finding.md`, `outputs/fixed_cohort.md`, `outputs/hypotheses.md`.
+Show `docs/slides/05-seasonal-preview.png`.
 
-- Descriptive result: reciprocity 0.0833 → 0.1137, +36.5%, 95% CI [+0.0165, +0.0441], p=0.000735.
-- Fixed cohort: reciprocity +27.2% (p=.009), transitivity +28.2% (p=.013).
-- Event-specific: not supported. 2000 no-crisis moves in the same direction; blinded detector ranks August third; dyad-level has no unique pre-event break.
-- Volume fell 28.8% but is summer-confounded; it is a comparison.
+- Monthly residuals after removing linear trend and annual Fourier terms, fitted through July 2001.
+- Messages, active nodes, ties and reciprocity are below trend before 14 August.
+- Reciprocity recovers after the event, but 2000 shows a similar summer dip.
+- The pre-event decline is not a unique event alarm. The fixed cohort still gives a descriptive post-event structure change, but no event-specific claim.
 
 ## 5. Longer view — 2 minutes
 
