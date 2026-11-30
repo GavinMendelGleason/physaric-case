@@ -11,6 +11,7 @@ import sys
 import pandas as pd
 
 from .analysis import build_finding
+from .audit import build_audit
 from .blinded import build_blinded
 from .decay import build_decay_windows
 from .dyad import build_dyad_study
@@ -79,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     degree_null(events, out)
     build_dyad_study(events, out)
     build_decay_windows(events, out)
+    build_audit(events, out)
 
     print("Running hypothesis portfolio", file=sys.stderr)
     directness, _ = directness_study(events, out)
@@ -130,6 +132,15 @@ def main(argv: list[str] | None = None) -> int:
             "decay_windows.csv",
             "decay_windows.md",
             "decay_windows.png",
+            "decay_to_cc.csv",
+            "decay_to_cc.md",
+            "decay_to_cc.png",
+            "decay_recipient_norm.csv",
+            "decay_recipient_norm.md",
+            "decay_recipient_norm.png",
+            "decay_variants.csv",
+            "decay_uncertainty.csv",
+            "technique_audit.md",
             "directness_event_study.csv",
             "directness_event_study.png",
             "directness_did.csv",

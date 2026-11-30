@@ -90,6 +90,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/decay_windows.csv` | Two-week decay-weighted sliding-window structure terms |
 | `outputs/decay_windows.md` | Decay-window method and caveats |
 | `outputs/decay_windows.png` | Structural-term trajectories, 2000-2001 |
+| `outputs/decay_variants.csv` | Uniform, To/Cc-weighted, recipient-normalized comparison |
+| `outputs/decay_uncertainty.csv` | Moving-block bootstrap intervals |
+| `outputs/technique_audit.md` | Systematic audit of the borrowed techniques |
 | `outputs/directness_did.csv` | Direct/CC/broadcast before-after by year |
 | `outputs/directness_event_study.png` | Directness event-study plot |
 | `outputs/directness.md` | Directness hypothesis report |

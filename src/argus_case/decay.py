@@ -28,6 +28,8 @@ def build_decay_windows(
     lookback_days: int = 14,
     step_days: int = 7,
     half_life_days: float = 14.0,
+    weight_mode: str = "uniform",
+    stem: str = "decay_windows",
 ) -> pd.DataFrame:
     root = Path(out)
     root.mkdir(parents=True, exist_ok=True)
@@ -37,6 +39,17 @@ def build_decay_windows(
         & (events["sender_id"] != events["recipient_id"])
     ].copy()
     ev = ev.sort_values("sent_at").reset_index(drop=True)
+    # Precompute message-level weights once; recomputing them inside every
+    # window was the dominant cost for recipient-normalized variants.
+    ev["recipient_count"] = ev.groupby("message_key")["message_key"].transform("size")
+    if weight_mode == "to_cc":
+        ev["event_weight"] = ev["recipient_type"].map({"to": 1.0, "cc": 0.5, "bcc": 0.25}).fillna(0.1)
+    elif weight_mode == "recipient_norm":
+        ev["event_weight"] = 1.0 / ev["recipient_count"]
+    elif weight_mode == "uniform":
+        ev["event_weight"] = 1.0
+    else:
+        raise ValueError(f"unknown weight_mode {weight_mode}")
     times = ev["sent_at"].dt.tz_convert(None).to_numpy(dtype="datetime64[ns]")
     start = pd.Timestamp(f"{min(years)}-01-07", tz="UTC")
     end = pd.Timestamp(f"{max(years)}-12-28", tz="UTC")
@@ -52,7 +65,7 @@ def build_decay_windows(
         age_days = (window_end - chunk["sent_at"]).dt.total_seconds() / 86400.0
         weights = 0.5 ** (age_days / half_life_days)
         edges = (
-            chunk.assign(weight=weights)
+            chunk.assign(weight=weights * chunk["event_weight"].to_numpy())
             .groupby(["sender_id", "recipient_id"], as_index=False)["weight"]
             .sum()
         )
@@ -87,9 +100,9 @@ def build_decay_windows(
             }
         )
     df = pd.DataFrame(rows)
-    df.to_csv(root / "decay_windows.csv", index=False)
-    write_report(df, root / "decay_windows.md")
-    plot_windows(df, root / "decay_windows.png")
+    df.to_csv(root / f"{stem}.csv", index=False)
+    write_report(df, root / f"{stem}.md")
+    plot_windows(df, root / f"{stem}.png")
     return df
 
 

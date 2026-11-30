@@ -77,7 +77,16 @@
     "risk_report.md",
     "decay_windows.csv",
     "decay_windows.md",
-    "decay_windows.png"
+    "decay_windows.png",
+    "decay_to_cc.csv",
+    "decay_to_cc.md",
+    "decay_to_cc.png",
+    "decay_recipient_norm.csv",
+    "decay_recipient_norm.md",
+    "decay_recipient_norm.png",
+    "decay_variants.csv",
+    "decay_uncertainty.csv",
+    "technique_audit.md"
   ],
   "validity": "descriptive post-event difference; 2000 placebo shows the same summer-to-autumn direction; not event-specific",
   "event_specific": false
