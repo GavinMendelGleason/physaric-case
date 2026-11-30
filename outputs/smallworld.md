@@ -1,0 +1,28 @@
+# Small-world comparison
+
+The observed pre/post graphs are compared with three reference families at
+matched node counts:
+
+- **random**: Erdos-Renyi `G(n,m)` with the same nodes and edges;
+- **lattice**: a ring lattice with `k = max(4, round(average degree))`;
+- **scale-free**: Barabasi-Albert with `m = max(2, round(average degree/2))`.
+
+The empirical graph is a random node-induced subgraph of the period graph.
+Path length is sampled by BFS from 80 fixed-seed sources on the largest
+component, because exact all-pairs shortest paths on the full corpus are too
+slow. The random clustering is floored at the analytic `G(n,p)` expectation
+when a sparse sample contains no triangles; the path comparison still uses the
+sampled random graph.
+
+| Period | nodes | edges | C observed | C random | L observed | L random | sigma |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| before | 2,000 | 2,284 | 0.0738 | 0.0011 | 3.864 | 8.890 | 148.6 |
+| after | 2,000 | 2,098 | 0.0775 | 0.0010 | 4.379 | 9.784 | 165.0 |
+
+## Reading
+
+The observed graphs are more clustered than the matched random graphs and have
+comparable or shorter sampled path lengths. That is small-world-like, but the
+result is exploratory: the subgraphs are sparse, path lengths are sampled, and
+the lattice/scale-free references are not degree-preserving. Do not read the
+before/after difference as a causal effect.

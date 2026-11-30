@@ -21,6 +21,7 @@ from .network import (
 )
 from .pseudonyms import Pseudonymizer, load_or_create_key
 from .risk import build_risk_report
+from .smallworld import build_smallworld
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -59,6 +60,9 @@ def main(argv: list[str] | None = None) -> int:
     print("Writing topology report", file=sys.stderr)
     topology_report(weekly, monthly, events, out)
 
+    print("Building small-world comparison", file=sys.stderr)
+    build_smallworld(events, out)
+
     print("Writing finding", file=sys.stderr)
     finding = build_finding(weekly, monthly, out)
 
@@ -78,6 +82,9 @@ def main(argv: list[str] | None = None) -> int:
             "topology_comparisons.csv",
             "seasonal_topology.csv",
             "edge_turnover.csv",
+            "smallworld.csv",
+            "smallworld.png",
+            "smallworld.md",
             "finding.md",
             "finding.json",
             "comparisons.csv",

@@ -36,14 +36,17 @@ Lean graph definitions and invariants, plus a Python cross-check:
 4. **Temporal network.** Monthly 2001 snapshots of the internal Enron graph, plus weekly snapshots for period comparison. Metrics include density, average degree, largest-component share, degree centralisation, clustering, reciprocity, transitivity, assortativity, maximum k-core and degree Gini.
 5. **One finding.** Volume is seasonally confounded, so the primary finding is graph topology: internal-tie reciprocity rose after 14 August 2001. The volume comparison and the summer/autumn view are still emitted. It is an association, not a causal claim.
 6. **Topology report.** Separate pre/post, seasonal and tie-turnover views, so a volume lull and a structural change are not conflated.
-7. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
-8. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
+7. **Small-world comparison.** Node-count-scaled pre/post graphs against matched random, ring-lattice and scale-free references, with sampled BFS path lengths and a small-world sigma. Exploratory, not a classification.
+8. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
+9. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
 
 ## Deliverables
 
 - `outputs/finding.md` — one finding with metric, confidence interval, p-value and caveat
 - `outputs/monthly_network.png` — monthly internal network for 2001
 - `outputs/topology_report.md` — graph measures, seasonal view and tie turnover
+- `outputs/smallworld.md` — node-count small-world comparison and caveats
+- `outputs/smallworld.png` — clustering, path-length and sigma curves
 - `outputs/risk_report.md` — linkage and k-anonymity risk, plus a mitigated view
 - `docs/presentation.pdf` — the 15-minute walkthrough
 - `docs/decision-record.md` — bounded data decisions
@@ -62,6 +65,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
 | `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |
 | `outputs/edge_turnover.csv` | Adjacent-week tie Jaccard and churn |
+| `outputs/smallworld.csv` | Node-count scaled observed/random/lattice/scale-free comparison |
+| `outputs/smallworld.png` | Clustering, path length and small-world sigma curves |
+| `outputs/smallworld.md` | Method and caveats for the comparison |
 | `outputs/finding.md` | One finding with evidence, confidence, limits |
 | `outputs/finding.json` | Machine-readable finding and comparisons |
 | `outputs/comparisons.csv` | All pre/post comparisons |

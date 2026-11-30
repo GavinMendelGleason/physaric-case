@@ -38,7 +38,16 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 6. Risk — 3 minutes
+## 6. Small-world comparison — 2 minutes
+
+Show `outputs/smallworld.md` and `outputs/smallworld.png`.
+
+- Node counts 200–2,000; before/after induced subgraphs.
+- Matched random, ring lattice and scale-free references.
+- Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
+- `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
+
+## 7. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -48,7 +57,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 7. Trade-offs and next steps — 1 minute
+## 8. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.
