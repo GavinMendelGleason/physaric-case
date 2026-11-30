@@ -37,5 +37,11 @@ event-specific result currently supported is the **post-event** shift toward
 existing ties. An alarm that fires on 14 August can be produced only
 retrospectively, by choosing the threshold or feature after seeing the event.
 
-A real pre-event alarm needs multiple labeled events, or a prospectively
+The post-event inertia shift is **forensic, not preventive**. It describes how
+the network reorganized after the shock; it cannot be used to avoid the shock.
+Any alarm line must exclude it and use only information available before the
+alarm time.
+
+A real pre-event alarm needs multiple labeled events, leading indicators from
+outside email headers (HR, legal, security, calendar), or a prospectively
 registered detector evaluated on a held-out period.
