@@ -20,8 +20,8 @@ CSV; the clustering and sigma panels use a symlog scale so zero remains visible.
 
 | Period | nodes | edges | C observed | C random | L observed | L random | sigma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| before | 2,000 | 2,284 | 0.0738 | 0.0011 | 3.891 | 8.890 | 147.6 |
-| after | 2,000 | 2,098 | 0.0775 | 0.0010 | 4.382 | 9.784 | 164.9 |
+| before | 2,000 | 2,284 | 0.0738 | 0.0011 | 3.934 | 8.890 | 145.9 |
+| after | 2,000 | 2,098 | 0.0775 | 0.0010 | 4.459 | 9.784 | 162.1 |
 
 ## Reading
 

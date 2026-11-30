@@ -9,7 +9,7 @@ The **reciprocity of internal ties** rose after the 14 August 2001 CEO transitio
 - Weeks before/after (event week excluded): **32/20**
 - Confidence: **high** (observational, weekly snapshots; see limits)
 
-This is a change in the pattern of internal ties, not only a change in volume. It remains an association, not a causal claim.
+This is a change in the pattern of internal ties, not only a change in volume. It is descriptive: the no-crisis 2000 calendar shows the same summer-to-autumn direction, and a blinded graph-only change-point detector ranks August 2001 third, not first. It is not an event-specific predictor or a causal claim.
 
 ## Supporting monthly view
 

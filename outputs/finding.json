@@ -16,6 +16,8 @@
     "weeks_before": 32,
     "weeks_after": 20
   },
+  "validity": "descriptive post-event difference; 2000 placebo shows the same summer-to-autumn direction; not event-specific",
+  "event_specific": false,
   "comparisons": [
     {
       "metric": "messages",

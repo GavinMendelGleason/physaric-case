@@ -37,8 +37,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 5. **One finding.** Volume is seasonally confounded, so the primary finding is graph topology: internal-tie reciprocity rose after 14 August 2001. The volume comparison and the summer/autumn view are still emitted. It is an association, not a causal claim.
 6. **Topology report.** Separate pre/post, seasonal and tie-turnover views, so a volume lull and a structural change are not conflated.
 7. **Small-world comparison.** Node-count-scaled pre/post graphs against matched random, ring-lattice and scale-free references, with sampled BFS path lengths and a small-world sigma. Exploratory, not a classification.
-8. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
-9. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
+8. **Seasonal placebo and blinded detector.** A no-crisis 2000 calendar gives the same summer-to-autumn direction; a label-free graph-only change-point score ranks August 2001 third, not first. The finding is descriptive, not event-specific.
+9. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
+10. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
 
 ## Deliverables
 
@@ -63,6 +64,11 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/monthly_network.png` | Monthly 2001 network chart |
 | `outputs/monthly_metrics_long.csv` | Monthly 1999-2002 metrics |
 | `outputs/monthly_network_long.png` | Long-range monthly chart with coverage caveat |
+| `outputs/placebo.csv` | 2000/2001 seasonal placebo and DiD calculations |
+| `outputs/placebo.md` | Seasonal placebo/DiD reading |
+| `outputs/blinded_changepoints.csv` | Label-free change-point scores |
+| `outputs/blinded.md` | Blinded-style detector report and caveats |
+| `outputs/blinded_changepoints.png` | Graph-only change-point score chart |
 | `outputs/topology_report.md` | Graph measures, seasonal and split-sensitivity view |
 | `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
 | `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |

@@ -136,6 +136,8 @@ def build_finding(weekly: pd.DataFrame, monthly: pd.DataFrame, out: str | Path) 
             "weeks_before": primary.early_n,
             "weeks_after": primary.late_n,
         },
+        "validity": "descriptive post-event difference; 2000 placebo shows the same summer-to-autumn direction; not event-specific",
+        "event_specific": False,
         "comparisons": comparisons_payload,
         "robustness": robustness_rows,
         "monthly": monthly.to_dict(orient="records"),
@@ -154,7 +156,7 @@ The **{label}** {direction} after the 14 August 2001 CEO transition: from **{pri
 - Weeks before/after (event week excluded): **{primary.early_n}/{primary.late_n}**
 - Confidence: **{confidence}** (observational, weekly snapshots; see limits)
 
-This is a change in the pattern of internal ties, not only a change in volume. It remains an association, not a causal claim.
+This is a change in the pattern of internal ties, not only a change in volume. It is descriptive: the no-crisis 2000 calendar shows the same summer-to-autumn direction, and a blinded graph-only change-point detector ranks August 2001 third, not first. It is not an event-specific predictor or a causal claim.
 
 ## Supporting monthly view
 

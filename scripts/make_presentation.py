@@ -261,7 +261,7 @@ def build() -> None:
         d.text((120, 310), f"{primary.get('percent_change', 0):+.1f}%", font=font(FB, 54), fill=ORANGE)
         d.text((120, 390), f"95% CI [{primary.get('ci_low', 0):+.4f}, {primary.get('ci_high', 0):+.4f}]  ·  p={primary.get('p_value', 1):.3g}", font=font(FR, 26), fill=MUTED)
         d.text((120, 450), f"Confidence: {primary.get('confidence', 'exploratory')}", font=font(FS, 28), fill=GREEN)
-        para(d, "Weekly pre/post means; the chart is monthly. Volume is seasonally confounded and is a comparison. Observational, not causal.", 120, 520, 760, font(FR, 24), MUTED)
+        para(d, "Weekly pre/post means; the chart is monthly. Volume is seasonally confounded and is a comparison. Descriptive, not an event-specific predictor.", 120, 520, 760, font(FR, 24), MUTED)
     else:
         d.text((120, 230), "Insufficient weekly data for a finding.", font=font(FS, 34), fill=ORANGE)
     chart = finding_chart(primary.get("metric", "reciprocity") if primary else "reciprocity")
@@ -281,10 +281,25 @@ def build() -> None:
         img.thumbnail((1600, 720))
         im.paste(img, (160, 225))
     d.text((160, 970), "Orange line: 14 August 2001. 1999 has low coverage; 2002 is a partial year.", font=font(FR, 22), fill=MUTED)
+    d.text((160, 1005), "2000 no-crisis reciprocity 0.118 → 0.137; 2001 0.104 → 0.167: same direction.", font=font(FR, 20), fill=ORANGE)
     slides.append(im)
 
     # 6
     im, d = base(6)
+    d.text((120, 80), "Could a blinded detector have flagged it?", font=font(FB, 54), fill=FG)
+    d.text((120, 150), "Graph-only change-point score; the event date is used only after scoring.", font=font(FR, 26), fill=MUTED)
+    chart = OUT / "blinded_changepoints.png"
+    if chart.exists():
+        img = Image.open(chart).convert("RGB")
+        img.thumbnail((1600, 560))
+        im.paste(img, (160, 220))
+    d.text((160, 800), "Top five: Jun 2001, Sep 2001, Aug 2001, Jul 2000, Apr 2001. August ranks third.", font=font(FS, 24), fill=FG)
+    d.text((160, 842), "2000 no-crisis reciprocity: 0.118 → 0.137; 2001: 0.104 → 0.167. Same direction; DiD 0.026.", font=font(FR, 22), fill=MUTED)
+    d.text((160, 884), "Post-hoc, not a prospective predictor; deep forecasting is not defensible at this sample size.", font=font(FR, 22), fill=ORANGE)
+    slides.append(im)
+
+    # 7
+    im, d = base(7)
     d.text((120, 80), "Topology, not just volume", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Reciprocity and closure rose; density and size controls stayed flat.", font=font(FR, 27), fill=MUTED)
     seasonal = seasonal_chart()
@@ -302,8 +317,8 @@ def build() -> None:
     d.text((110, 815), "June placebo is not significant; event timing is not a clean experiment.", font=font(FS, 23), fill=ORANGE)
     slides.append(im)
 
-    # 7
-    im, d = base(7)
+    # 8
+    im, d = base(8)
     d.text((120, 80), "Small-world? Compare, don't name", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Pre/post graphs versus matched random, lattice and scale-free references.", font=font(FR, 27), fill=MUTED)
     chart = OUT / "smallworld.png"
@@ -314,8 +329,8 @@ def build() -> None:
     d.text((120, 900), "Sampled BFS paths; sparse induced subgraphs; exploratory, not a causal comparison.", font=font(FR, 23), fill=MUTED)
     slides.append(im)
 
-    # 8
-    im, d = base(8)
+    # 9
+    im, d = base(9)
     d.text((120, 80), "Risk: pseudonyms are not anonymity", font=font(FB, 58), fill=FG)
     d.text((120, 155), "The network is a behavioural fingerprint. Test it, report it, mitigate it.", font=font(FR, 27), fill=MUTED)
     d.rounded_rectangle([120, 250, 900, 760], radius=22, fill=PANEL, outline=BORDER, width=2)
@@ -342,8 +357,8 @@ def build() -> None:
         y = para(d, "— " + t, 1010, y, 730, font(FR, 25), FG) + 18
     slides.append(im)
 
-    # 9
-    im, d = base(9)
+    # 10
+    im, d = base(10)
     d.text((120, 80), "Limits and trade-offs", font=font(FB, 58), fill=FG)
     items = [
         ("Corpus", "Senior-staff archive, not a census. Missing messages and aliases."),
@@ -359,8 +374,8 @@ def build() -> None:
         y = para(d, body, 400, y, 1350, font(FR, 27), FG) + 30
     slides.append(im)
 
-    # 10
-    im, d = base(10)
+    # 11
+    im, d = base(11)
     d.text((120, 80), "What I would do at Physaric", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Formalise the flow model; test the data against it.", font=font(FR, 27), fill=MUTED)
     left = [
@@ -388,8 +403,8 @@ def build() -> None:
     d.text((120, 840), "Data is not proved. The model is proved; the data is checked against it.", font=font(FS, 31), fill=FG)
     slides.append(im)
 
-    # 11
-    im, d = base(11)
+    # 12
+    im, d = base(12)
     d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
     d.text((120, 285), "A graph finding with evidence.", font=font(FB, 74), fill=GREEN)
     d.text((120, 390), "A risk assessment that says what it cannot protect.", font=font(FB, 50), fill=FG)
