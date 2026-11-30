@@ -72,9 +72,9 @@ Show `outputs/hypotheses.md` and the individual reports.
 
 - H1 seasonal/coverage: not event-specific.
 - H2 direct vs broadcast: both years direct share rises; no unique shift.
-- H3 core/community: core Jaccard `.286`, community overlap `.157`; composition changed.
+- H3 core/community: core Jaccard `.286` vs `.202` in 2000; community overlap `.157` vs `.171`; no event-specific turnover.
 - H4 early warning: raw variance `3.3x`; after weekly trend/Fourier adjustment residual variance is lower in 2001 (`0.00013` vs `0.00055`); not supported.
-- H5 reply threads: not testable; `In-Reply-To` is sparse and not in the allowlist.
+- H5 reply threads: infeasible; only 69 `In-Reply-To` and 104 `References` headers in 517,401 files; subject threading is forbidden.
 
 ## 10. Topology evidence — 2 minutes
 

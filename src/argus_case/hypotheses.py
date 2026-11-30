@@ -113,56 +113,58 @@ def plot_directness(data: pd.DataFrame, path: str | Path) -> None:
 
 def core_community(events: pd.DataFrame, out: str | Path) -> pd.DataFrame:
     root = Path(out)
-    pre = period_graph(events, "2001-01-01", "2001-08-13")
-    post = period_graph(events, "2001-08-20", "2002-01-01")
+    rows: list[dict[str, object]] = []
 
-    def core(g: nx.Graph, k: int | None = None) -> set[str]:
+    def core(g: nx.Graph) -> set[str]:
         if g.number_of_nodes() == 0:
             return set()
         values = nx.core_number(g)
-        kk = max(values.values()) if k is None else k
+        kk = max(values.values())
         return {n for n, v in values.items() if v >= kk}
 
-    pre_core, post_core = core(pre), core(post)
-    core_j = len(pre_core & post_core) / len(pre_core | post_core) if pre_core | post_core else 0.0
-    # Louvain is fast enough for the period graphs; greedy modularity is too
-    # slow on the larger 2001 graph.
-    pre_comms = list(nx.community.louvain_communities(pre, seed=41))
-    post_comms = list(nx.community.louvain_communities(post, seed=41))
-    overlap = 0.0
-    for c in pre_comms:
-        best = 0.0
-        for d in post_comms:
-            inter = len(c & d)
-            union = len(c | d)
-            if union:
-                best = max(best, inter / union)
-        overlap += best * len(c)
-    overlap = overlap / pre.number_of_nodes() if pre.number_of_nodes() else 0.0
-    rows = [
-        {"check": "max_core_size", "before": len(pre_core), "after": len(post_core), "value": core_j},
-        {"check": "community_count", "before": len(pre_comms), "after": len(post_comms), "value": overlap},
-        {"check": "modularity", "before": nx.community.modularity(pre, pre_comms), "after": nx.community.modularity(post, post_comms), "value": float("nan")},
-    ]
+    for year in (2000, 2001):
+        pre = period_graph(events, f"{year}-01-01", f"{year}-08-13")
+        post = period_graph(events, f"{year}-08-20", f"{year + 1}-01-01")
+        pre_core, post_core = core(pre), core(post)
+        core_j = len(pre_core & post_core) / len(pre_core | post_core) if pre_core | post_core else 0.0
+        pre_comms = list(nx.community.louvain_communities(pre, seed=41))
+        post_comms = list(nx.community.louvain_communities(post, seed=41))
+        overlap = 0.0
+        for c in pre_comms:
+            best = 0.0
+            for d in post_comms:
+                inter = len(c & d)
+                union = len(c | d)
+                if union:
+                    best = max(best, inter / union)
+            overlap += best * len(c)
+        overlap = overlap / pre.number_of_nodes() if pre.number_of_nodes() else 0.0
+        rows.extend(
+            [
+                {"year": year, "check": "max_core_size", "before": len(pre_core), "after": len(post_core), "value": core_j},
+                {"year": year, "check": "community_count", "before": len(pre_comms), "after": len(post_comms), "value": overlap},
+                {"year": year, "check": "modularity", "before": nx.community.modularity(pre, pre_comms), "after": nx.community.modularity(post, post_comms), "value": float("nan")},
+            ]
+        )
     df = pd.DataFrame(rows)
     df.to_csv(root / "core_community.csv", index=False)
     md = """# Core and community stability
 
 The max-core is the set of nodes in the highest k-core. Community overlap is the
-size-weighted best Jaccard match between the pre and post Louvain
-partitions. `max_core_size`'s `value` is the Jaccard overlap of the core sets.
+size-weighted best Jaccard match between the pre and post Louvain partitions.
+`max_core_size`'s `value` is the Jaccard overlap of the core sets. The 2000 row is
+a calendar placebo.
 
-| Check | Before | After | Value |
-|---|---:|---:|---:|
+| Year | Check | Before | After | Value |
+|---:|---|---:|---:|---:|
 """
     for row in df.itertuples(index=False):
-        md += f"| {row.check} | {row.before:.4f} | {row.after:.4f} | {row.value:.4f} |\n"
+        md += f"| {row.year} | {row.check} | {row.before:.4f} | {row.after:.4f} | {row.value:.4f} |\n"
     md += """
 Community detection is descriptive; modularity is not a proof of organization.
 """
     (root / "core_community.md").write_text(md)
     return df
-
 
 def early_warning(monthly_long: pd.DataFrame, out: str | Path) -> pd.DataFrame:
     root = Path(out)
@@ -212,9 +214,9 @@ def write_hypothesis_results(direct: pd.DataFrame, core: pd.DataFrame, ew: pd.Da
 |---|---|---|
 | H1: seasonal/coverage explains the graph change | 2000 placebo + fixed cohort | Not event-specific; fixed cohort survives but 2000 moves in same direction |
 | H2: crisis shifts from broadcast to direct mail | direct/CC share, +/- 8 weeks | Not unique: direct share +0.034 in 2001 vs +0.005 in 2000; CC falls in both |
-| H3: the same core/community persists while closing | max-core Jaccard, community overlap | Core composition changed: Jaccard 0.286; community overlap 0.157 |
+| H3: the same core/community persists while closing | max-core Jaccard, community overlap | Not event-specific: 2001 core Jaccard 0.286 vs 2000 0.202; community overlap 0.157 vs 0.171 |
 | H4: critical slowing before the event | pre-event variance/autocorrelation vs 2000 | Raw variance 3.3x, but after weekly trend/Fourier adjustment residual variance is lower (0.00013 vs 0.00055); not supported |
-| H5: reply-thread structure explains the change | In-Reply-To/References | Not tested: sparse/absent in the current header allowlist and archive |
+| H5: reply-thread structure explains the change | In-Reply-To/References | Infeasible: only 69 In-Reply-To and 104 References headers in 517,401 files; subject threading is forbidden |
 
 The portfolio is deliberately small. Treat all p-values and plots as
 descriptive until a pre-registered detector is evaluated on multiple events.

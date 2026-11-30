@@ -341,9 +341,9 @@ def build() -> None:
     rows = [
         ("H1  Seasonal / coverage", "Not event-specific; 2000 moves same way"),
         ("H2  Direct vs broadcast", "Direct share up in both years; no unique shift"),
-        ("H3  Core / community", "Core Jaccard .286; overlap .157; composition changed"),
+        ("H3  Core / community", "Core Jaccard .286 vs .202 in 2000; overlap .157 vs .171"),
         ("H4  Early warning", "Raw variance 3.3x; seasonally adjusted residual variance lower"),
-        ("H5  Reply threads", "Not testable: In-Reply-To sparse / not allowed"),
+        ("H5  Reply threads", "Infeasible: 69 In-Reply-To / 104 References in 517k files"),
     ]
     y = 245
     for label, verdict in rows:

@@ -32,7 +32,6 @@ def period_graph(events: pd.DataFrame, start: str, end: str) -> nx.Graph:
         events["internal_edge"]
         & (events["sent_at"] >= lo)
         & (events["sent_at"] < hi)
-        & (events["sent_at"].dt.year == 2001)
     ].copy()
     ev = ev.loc[ev["sent_at"].dt.strftime("%Y-%m-%d") != EVENT_WEEK]
     nodes = pd.unique(pd.concat([ev["sender_id"], ev["recipient_id"]], ignore_index=True))
