@@ -424,6 +424,7 @@ def build() -> None:
     d.text((150, 840), "Limits", font=font(FS, 27), fill=ORANGE)
     d.text((330, 842), "Margin 0.84; q=0.995 misses. 18 alarms in 2001, 6 in 2000.", font=font(FR, 23), fill=MUTED)
     d.text((330, 882), "Candidate for human review; not a deployable catastrophe alarm.", font=font(FS, 23), fill=ORANGE)
+    d.text((120, 965), "Method lineage: Zenk & Stadtfeld (2010), dynamic email-network change.", font=font(FR, 18), fill=MUTED)
     slides.append(im)
 
     # 12

@@ -60,6 +60,7 @@ Show `docs/slides/clique_normalized_signal.png`.
 - Normalize by messages; removes the 19 November volume spike.
 - Prior 90-day threshold; no future data, no event date in the score.
 - Margin 0.84; the signal is fragile and false-alarms about 1–2 times per month.
+- Method lineage: Zenk & Stadtfeld (2010), dynamic email-network change.
 
 ## 8. Closing — 1 minute
 
