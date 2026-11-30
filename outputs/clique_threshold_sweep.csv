@@ -1,0 +1,6 @@
+quantile,threshold_rule,2001_alarm_days,first_alarm,alarm_within_3d
+0.9,prior 90d q=0.9,76,2001-02-01,
+0.95,prior 90d q=0.95,51,2001-02-01,
+0.99,prior 90d q=0.99,28,2001-02-01,
+0.995,prior 90d q=0.995,22,2001-02-01,
+0.999,prior 90d q=0.999,19,2001-02-01,
