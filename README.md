@@ -53,7 +53,7 @@ Lean graph definitions and invariants, plus a Python cross-check:
 - `outputs/smallworld.png` — clustering, path-length and sigma curves
 - `outputs/risk_report.md` — linkage and k-anonymity risk, plus a mitigated view
 - `docs/presentation.pdf` — predictive cut: six slides with a plausible event-prediction rationale
-- `docs/presentation-full.pdf` — full 15-slide walkthrough, including controls, risk and descriptive material
+- `docs/presentation-full.pdf` — full 17-slide walkthrough, including controls, risk and descriptive material
 - `docs/decision-record.md` — bounded data decisions
 - `docs/ai-workflow.md` — what AI was used for, and what it was not
 
@@ -125,7 +125,7 @@ See `docs/decision-record.md` for the detailed data boundary, identity resolutio
 
 See `docs/ai-workflow.md` for the AI-assisted build workflow and its guardrails.
 
-See `docs/presentation.pdf` for the predictive cut, and `docs/presentation-full.pdf` for the full 15-slide walkthrough.
+See `docs/presentation.pdf` for the predictive cut, and `docs/presentation-full.pdf` for the full 17-slide walkthrough.
 
 The Lean package is `lean/`; it uses the flake for Lean 4.35 and mathlib, and
 `lake build` checks the definitions, triangle fixture and invariants.

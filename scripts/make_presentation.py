@@ -145,6 +145,55 @@ def topology_effect_chart() -> Path | None:
     return out
 
 
+def clique_chart() -> Path | None:
+    path = OUT / "clique_normalized_scores.csv"
+    if not path.exists():
+        return None
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.dates as mdates
+    import matplotlib.pyplot as plt
+
+    data = pd.read_csv(path, parse_dates=["day"])
+    data = data.loc[data["day"].dt.year == 2001].copy()
+    if data.empty:
+        return None
+    data["threshold"] = (
+        data["cliques_per_1k_messages"].rolling(90, min_periods=30).quantile(0.99).shift(1)
+    )
+    alarm_col = "alarm_cliques_per_1k_messages_0.99"
+    alarms = data.loc[data[alarm_col]] if alarm_col in data else data.iloc[0:0]
+    fig, ax = plt.subplots(figsize=(9.8, 5.0), dpi=160)
+    ax.plot(data["day"], data["cliques_per_1k_messages"], color="#129B62", linewidth=1.8,
+            label="active cliques / 1k messages")
+    ax.plot(data["day"], data["threshold"], color="#F59E0B", linewidth=1.7, linestyle="--",
+            label="prior 90d 99th-percentile threshold")
+    if len(alarms):
+        ax.scatter(alarms["day"], alarms["cliques_per_1k_messages"], s=28, color="#DC2626",
+                   zorder=5, label="alarm day")
+    alarm_day = pd.Timestamp("2001-11-29")
+    collapse = pd.Timestamp("2001-12-02")
+    ax.axvline(collapse, color="#64748B", linewidth=1.4, linestyle=":")
+    ax.text(collapse, 168, "2 Dec filing", color="#475569", fontsize=8.5, ha="left", va="top")
+    ax.annotate("29 Nov alarm\n3 days before", xy=(alarm_day, 127.9), xytext=(alarm_day - pd.Timedelta(days=65), 155),
+                arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.5), color="#B91C1C",
+                fontsize=9, fontweight="bold")
+    ax.set_ylim(0, 180)
+    ax.set_ylabel("cliques per 1,000 messages", fontsize=10)
+    ax.set_title("Volume-normalized active-clique signal, 2001", loc="left", fontsize=12, fontweight="bold")
+    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    ax.grid(axis="y", alpha=0.25)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+    fig.tight_layout()
+    out = PNG_DIR / "clique_normalized_signal.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
@@ -344,6 +393,41 @@ def build() -> None:
 
     # 10
     im, d = base(10)
+    d.text((120, 80), "The signal: three days before", font=font(FB, 54), fill=FG)
+    d.text((120, 150), "Active cliques per 1,000 messages; threshold uses only the prior 90 days.", font=font(FR, 25), fill=MUTED)
+    chart = clique_chart()
+    if chart:
+        img = Image.open(chart).convert("RGB")
+        img.thumbnail((1540, 700))
+        im.paste(img, (170, 220))
+    d.text((160, 970), "29 Nov 2001: 127.9 vs 127.05 threshold · 2 Dec bankruptcy filing", font=font(FS, 24), fill=GREEN)
+    d.text((160, 1012), "18 alarm days in 2001; 6 in 2000. Candidate for review, not a deployable alarm.", font=font(FR, 21), fill=ORANGE)
+    slides.append(im)
+
+    # 11
+    im, d = base(11)
+    d.text((120, 80), "Method: active cliques, normalized", font=font(FB, 52), fill=FG)
+    d.text((120, 155), "The unit is a complete group, not an edge; the score is group formation per message.", font=font(FR, 25), fill=MUTED)
+    steps = [
+        ("1  Build", "Daily internal graph. Nodes are people; an edge is a direct email."),
+        ("2  Count", "Maximal complete subgraphs of size at least three. Every member has direct contact with every other member."),
+        ("3  Normalize", "Active cliques ÷ messages × 1,000. This removes the raw volume spike."),
+        ("4  Threshold", "Prior 90-day 99th percentile. Walk forward; no future data and no event date in the score."),
+    ]
+    y = 260
+    for head, body in steps:
+        d.text((140, y), head.upper(), font=font(FS, 25), fill=GREEN)
+        y = para(d, body, 390, y - 2, 1360, font(FR, 27), FG, 36) + 22
+    d.rounded_rectangle([120, 760, 1800, 930], radius=20, fill=PANEL, outline=BORDER, width=2)
+    d.text((150, 785), "Result", font=font(FS, 27), fill=GREEN)
+    d.text((330, 787), "29 Nov 2001: 127.9 vs 127.05 · three days before the 2 Dec filing.", font=font(FS, 25), fill=FG)
+    d.text((150, 840), "Limits", font=font(FS, 27), fill=ORANGE)
+    d.text((330, 842), "Margin 0.84; q=0.995 misses. 18 alarms in 2001, 6 in 2000.", font=font(FR, 23), fill=MUTED)
+    d.text((330, 882), "Candidate for human review; not a deployable catastrophe alarm.", font=font(FS, 23), fill=ORANGE)
+    slides.append(im)
+
+    # 12
+    im, d = base(12)
     d.text((120, 80), "Topology, not just volume", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Reciprocity and closure rose; density and size controls stayed flat.", font=font(FR, 27), fill=MUTED)
     seasonal = seasonal_chart()
@@ -361,8 +445,8 @@ def build() -> None:
     d.text((110, 815), "June placebo is not significant; event timing is not a clean experiment.", font=font(FS, 23), fill=ORANGE)
     slides.append(im)
 
-    # 11
-    im, d = base(11)
+    # 13
+    im, d = base(13)
     d.text((120, 80), "Small-world? Compare, don't name", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Pre/post graphs versus matched random, lattice and scale-free references.", font=font(FR, 27), fill=MUTED)
     chart = OUT / "smallworld.png"
@@ -373,8 +457,8 @@ def build() -> None:
     d.text((120, 900), "Sampled BFS paths; sparse induced subgraphs; exploratory, not a causal comparison.", font=font(FR, 23), fill=MUTED)
     slides.append(im)
 
-    # 12
-    im, d = base(12)
+    # 14
+    im, d = base(14)
     d.text((120, 80), "Risk: pseudonyms are not anonymity", font=font(FB, 58), fill=FG)
     d.text((120, 155), "The network is a behavioural fingerprint. Test it, report it, mitigate it.", font=font(FR, 27), fill=MUTED)
     d.rounded_rectangle([120, 250, 900, 760], radius=22, fill=PANEL, outline=BORDER, width=2)
@@ -401,8 +485,8 @@ def build() -> None:
         y = para(d, "— " + t, 1010, y, 730, font(FR, 25), FG) + 18
     slides.append(im)
 
-    # 13
-    im, d = base(13)
+    # 15
+    im, d = base(15)
     d.text((120, 80), "Limits and trade-offs", font=font(FB, 58), fill=FG)
     items = [
         ("Corpus", "Senior-staff archive, not a census. Missing messages and aliases."),
@@ -418,8 +502,8 @@ def build() -> None:
         y = para(d, body, 400, y, 1350, font(FR, 27), FG) + 30
     slides.append(im)
 
-    # 14
-    im, d = base(14)
+    # 16
+    im, d = base(16)
     d.text((120, 80), "What I would do at Physaric", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Formalise the flow model; test the data against it.", font=font(FR, 27), fill=MUTED)
     left = [
@@ -447,8 +531,8 @@ def build() -> None:
     d.text((120, 840), "Data is not proved. The model is proved; the data is checked against it.", font=font(FS, 31), fill=FG)
     slides.append(im)
 
-    # 15
-    im, d = base(15)
+    # 17
+    im, d = base(17)
     d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
     d.text((120, 285), "A pre-event decline.", font=font(FB, 74), fill=GREEN)
     d.text((120, 380), "A failed event-specific predictor.", font=font(FB, 58), fill=ORANGE)
@@ -462,9 +546,17 @@ def build() -> None:
     for i, slide in enumerate(slides, 1):
         slide.save(PNG_DIR / f"{i:02d}.png")
 
+    slides[0].save(
+        ROOT / "docs" / "presentation-full.pdf",
+        save_all=True,
+        append_images=slides[1:],
+        resolution=144.0,
+    )
+
     # Predictive cut: title, pre-event signal, blinded detector, dyad alarm,
-    # critical-slowing candidate, closing. The full deck is preserved separately.
-    selected_indices = [0, 3, 5, 7, 8, 14]
+    # critical-slowing candidate, normalized-clique signal + method, closing.
+    # The full deck is preserved separately.
+    selected_indices = [0, 3, 5, 7, 8, 9, 10, 16]
     selected: list[Image.Image] = []
     for new_number, index in enumerate(selected_indices, 1):
         slide = slides[index].copy()

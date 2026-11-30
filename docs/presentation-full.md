@@ -75,7 +75,26 @@ Show `outputs/hypotheses.md` and the individual reports.
 - H4 early warning: raw variance `3.3x`; after weekly trend/Fourier adjustment residual variance is lower in 2001 (`0.00013` vs `0.00055`); not supported.
 - H5 reply threads: infeasible; only 69 `In-Reply-To` and 104 `References` headers in 517,401 files; subject threading is forbidden.
 
-## 10. Topology evidence — 2 minutes
+## 10. Normalized active-clique signal — 2 minutes
+
+Show `docs/slides/clique_normalized_signal.png` and `outputs/clique_normalized_walkforward.md`.
+
+- Active clique = maximal complete subgraph of size at least three.
+- Normalize: active cliques per 1,000 messages.
+- Walk-forward threshold: prior 90-day 99th percentile.
+- Alarm: 29 November 2001, 127.9 vs 127.05, three days before the 2 December filing.
+- 18 alarm days in 2001, 6 in 2000; q=0.995 misses.
+- Candidate for human review, not a deployable alarm.
+
+## 11. Method and limits — 2 minutes
+
+- Daily internal graph; direct email is an edge.
+- Maximal complete subgraphs of size ≥3; an edge is not a clique.
+- Normalize by messages; this removes the 19 November volume spike.
+- Prior 90-day threshold; no future data, no event date in the score.
+- Margin 0.84; the signal is fragile and false-alarms about 1–2 times per month.
+
+## 12. Topology evidence — 2 minutes
 
 Show `outputs/topology_report.md`.
 
@@ -84,7 +103,7 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 11. Small-world comparison — 2 minutes
+## 13. Small-world comparison — 2 minutes
 
 Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 
@@ -93,7 +112,7 @@ Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 - Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
 - `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
 
-## 12. Risk — 3 minutes
+## 14. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -103,7 +122,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 13. Trade-offs and next steps — 1 minute
+## 15. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.
