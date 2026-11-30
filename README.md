@@ -59,7 +59,7 @@ Raw identifiers and the HMAC key are not written to `outputs/`.
 
 ## Design decisions
 
-See `docs/decision-record.md` for the data boundary, identity resolution, pseudonymisation, graph construction, finding, risk, trade-offs and what would change with real customer data.
+See `docs/decision-record.md` for the detailed data boundary, identity resolution, pseudonymisation, graph construction, finding, risk, trade-offs and what would change with real customer data. The one-page submission version is `docs/decision-record.pdf`.
 
 See `docs/ai-workflow.md` for the AI-assisted build workflow and its guardrails.
 
