@@ -1,0 +1,13 @@
+feature,quantile,2000_alarms,2001_alarms,near_collapse
+active_cliques,0.99,25,25,2001-11-19
+active_cliques,0.995,18,19,2001-11-19
+active_cliques,0.999,13,17,2001-11-19
+cliques_per_1k_messages,0.99,6,18,2001-11-29
+cliques_per_1k_messages,0.995,5,8,
+cliques_per_1k_messages,0.999,3,7,
+cliques_per_edge,0.99,8,9,"2001-11-19, 2001-11-21"
+cliques_per_edge,0.995,6,7,"2001-11-19, 2001-11-21"
+cliques_per_edge,0.999,4,6,"2001-11-19, 2001-11-21"
+cliques_per_node,0.99,9,12,"2001-11-19, 2001-11-21"
+cliques_per_node,0.995,7,10,"2001-11-19, 2001-11-21"
+cliques_per_node,0.999,7,9,"2001-11-19, 2001-11-21"
