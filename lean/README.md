@@ -9,14 +9,13 @@ The toolchain and mathlib come from the flake, following the same
 `leanPackages`/Lake-override approach as `../lean-llvm`.
 
 ```bash
-cd lean
-nix develop -c lake build
+./check.sh
 ```
 
 `GraphMetricsTest` is a default target, so `lake build` also checks the triangle
-fixture, reciprocity bounds and degree bound. The Python test
-`tests/test_network_risk.py::test_topology_measures` exercises the same triangle
-on the empirical side.
+fixture, reciprocity bounds and degree bound. `check.sh` evaluates the same
+fixture through Lean and compares it with the networkx values in
+`scripts/check_lean_fixture.py`.
 
 The package deliberately does not claim a formalisation of transitivity,
 community structure or shortest paths yet. Those are empirical measures in the

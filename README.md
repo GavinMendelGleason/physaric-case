@@ -22,11 +22,10 @@ Tests:
 uv run pytest
 ```
 
-Lean graph definitions and invariants:
+Lean graph definitions and invariants, plus a Python cross-check:
 
 ```bash
-cd lean
-nix develop -c lake build
+./lean/check.sh
 ```
 
 ## What this does

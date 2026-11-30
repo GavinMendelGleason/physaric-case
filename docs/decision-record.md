@@ -16,6 +16,8 @@ maildir file
 
 The Lean package `lean/` mirrors the graph vocabulary and proves degree,
 density, reciprocity and edge-count invariants for the same finite-graph model.
+`lean/check.sh` evaluates the triangle fixture through Lean and compares it with
+the Python networkx values.
 
 One command: `./run.sh`.
 

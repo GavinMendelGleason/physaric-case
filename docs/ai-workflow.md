@@ -18,7 +18,7 @@ The human-owned decisions were the data boundary, the header allowlist, the iden
 1. **Header-only by construction.** The reader discards forbidden fields while reading and stops at the first blank line. A sentinel-body test asserts the body never enters the parsed record.
 2. **No raw identifiers in outputs.** HMAC pseudonyms are used everywhere; the risk report scans for email-shaped strings.
 3. **Deterministic.** Timing buckets, bins, pseudonyms and split dates are fixed. The keyed HMAC is stable across runs.
-4. **Tests before claims.** Header leakage, identity merging, weekly/monthly metrics, and risk scans are covered by pytest.
+4. **Tests before claims.** Header leakage, identity merging, topology metrics and risk scans are covered by pytest; `lean/check.sh` cross-checks the Lean fixture against networkx.
 5. **Human review of findings.** The finding is selected by a pre-declared rule and emitted with the full comparison table; it is not chosen by cherry-picking a narrative.
 6. **No content to an external model.** No email body, subject, folder or attachment was sent to an AI system. This build used header definitions and synthetic fixtures only.
 
