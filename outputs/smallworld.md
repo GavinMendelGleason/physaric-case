@@ -14,6 +14,10 @@ slow. The random clustering is floored at the analytic `G(n,p)` expectation
 when a sparse sample contains no triangles; the path comparison still uses the
 sampled random graph.
 
+At `n=200` the after sample has only 11 edges and no closed triangles, so its
+observed clustering and `sigma` are exactly zero. The point is present in the
+CSV; the clustering and sigma panels use a symlog scale so zero remains visible.
+
 | Period | nodes | edges | C observed | C random | L observed | L random | sigma |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | before | 2,000 | 2,284 | 0.0738 | 0.0011 | 3.864 | 8.890 | 148.6 |

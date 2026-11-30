@@ -176,6 +176,10 @@ slow. The random clustering is floored at the analytic `G(n,p)` expectation
 when a sparse sample contains no triangles; the path comparison still uses the
 sampled random graph.
 
+At `n=200` the after sample has only 11 edges and no closed triangles, so its
+observed clustering and `sigma` are exactly zero. The point is present in the
+CSV; the clustering and sigma panels use a symlog scale so zero remains visible.
+
 | Period | nodes | edges | C observed | C random | L observed | L random | sigma |
 |---|---:|---:|---:|---:|---:|---:|---:|
 """
@@ -219,9 +223,11 @@ def plot_smallworld(df: pd.DataFrame, path: str | Path) -> None:
         ax.set_xlabel("nodes")
         ax.grid(alpha=0.2)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_yscale("log")
+    # Clustering and sigma can be exactly zero (the after n=200 sample has no
+    # closed triangles). A logarithmic axis cannot draw zero; symlog keeps it.
+    axes[0].set_yscale("symlog", linthresh=1e-3)
     axes[1].set_yscale("log")
-    axes[2].set_yscale("log")
+    axes[2].set_yscale("symlog", linthresh=0.1)
     axes[0].legend(frameon=False, fontsize=7)
     axes[1].legend(frameon=False, fontsize=7)
     axes[2].legend(frameon=False, fontsize=7)
