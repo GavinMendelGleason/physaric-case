@@ -24,10 +24,10 @@ Argus reads communication metadata to show how organisations actually work. The 
 Show `outputs/finding.md` and `outputs/monthly_metrics.csv`.
 
 - Primary metric is **reciprocity of internal ties**, not message volume.
-- Pre/post 15 August 2001: 0.0828 → 0.1137, +37.4%, 95% CI [+0.0163, +0.0445], p=0.00054.
-- Transitivity +25.4% (p=0.023); density, average degree, k-core and Gini flat.
+- Pre/post 14 August event; event week excluded; split 20 August: 0.0833 → 0.1137, +36.5%, 95% CI [+0.0165, +0.0441], p=0.000735.
+- Transitivity +25.8% (p=0.0246); density, average degree, k-core and Gini flat.
 - September/October rise; June split not significant. Association, not causation.
-- Volume fell 27.3% but is summer-confounded; it is a comparison, not the pitch.
+- Volume fell 28.8% but is summer-confounded; it is a comparison, not the pitch.
 
 ## 5. Topology evidence — 2 minutes
 

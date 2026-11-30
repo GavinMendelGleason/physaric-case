@@ -7,6 +7,7 @@ import json
 
 import pandas as pd
 
+from .events import EVENT_DATE, SPLIT_DATE, clean_weekly
 from .network import METRICS, PeriodComparison, compare_periods
 
 
@@ -57,7 +58,7 @@ def select_primary(comparisons: list[PeriodComparison]) -> PeriodComparison:
 def robustness(weekly: pd.DataFrame, primary_metric: str) -> list[dict[str, object]]:
     out = []
     base_direction: bool | None = None
-    for split in ["2001-06-01", "2001-08-15", "2001-10-01"]:
+    for split in ["2001-06-01", SPLIT_DATE, "2001-10-01"]:
         comps = compare_periods(weekly, split=split)
         c = next((x for x in comps if x.metric == primary_metric), None)
         if c is None:
@@ -79,12 +80,13 @@ def robustness(weekly: pd.DataFrame, primary_metric: str) -> list[dict[str, obje
 
 
 def build_finding(weekly: pd.DataFrame, monthly: pd.DataFrame, out: str | Path) -> dict[str, object]:
-    comparisons = compare_periods(weekly, split="2001-08-15")
+    weekly = clean_weekly(weekly)
+    comparisons = compare_periods(weekly, split=SPLIT_DATE)
     if not comparisons:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=True)
         payload = {
-            "split": "2001-08-15",
+            "split": SPLIT_DATE,
             "primary": None,
             "reason": "insufficient weekly data for a pre/post comparison",
             "comparisons": [],
@@ -117,8 +119,8 @@ def build_finding(weekly: pd.DataFrame, monthly: pd.DataFrame, out: str | Path) 
         for c in comparisons
     ]
     payload = {
-        "split": "2001-08-15",
-        "event": "Jeff Skilling resigned as CEO and Kenneth Lay returned in mid-August 2001",
+        "split": SPLIT_DATE,
+        "event": f"Jeff Skilling resigned as CEO and Kenneth Lay returned on {EVENT_DATE}; the event week is excluded and the first full post-event week starts {SPLIT_DATE}",
         "primary": {
             "metric": primary.metric,
             "label": label,
@@ -145,11 +147,11 @@ def build_finding(weekly: pd.DataFrame, monthly: pd.DataFrame, out: str | Path) 
 
 ## Primary finding
 
-The **{label}** {direction} after the mid-August 2001 CEO transition: from **{primary.early_mean:,.4f}** in the weeks before 15 August to **{primary.late_mean:,.4f}** afterward — a change of **{primary.difference:+,.4f}** ({primary.percent_change:+.1f}%).
+The **{label}** {direction} after the 14 August 2001 CEO transition: from **{primary.early_mean:,.4f}** in the weeks before the event to **{primary.late_mean:,.4f}** afterward — a change of **{primary.difference:+,.4f}** ({primary.percent_change:+.1f}%). The event week is excluded; the first full post-event week starts 20 August.
 
 - 95% bootstrap CI for the difference: **[{primary.ci_low:+,.4f}, {primary.ci_high:+,.4f}]**
 - Mann–Whitney p-value: **{primary.p_value:.4g}**
-- Weeks before/after: **{primary.early_n}/{primary.late_n}**
+- Weeks before/after (event week excluded): **{primary.early_n}/{primary.late_n}**
 - Confidence: **{confidence}** (observational, weekly snapshots; see limits)
 
 This is a change in the pattern of internal ties, not only a change in volume. It remains an association, not a causal claim.
@@ -167,7 +169,7 @@ The monthly series is saved in `monthly_metrics.csv` and plotted in `monthly_net
 ## Volume caveat
 
 Internal message volume fell over the same period, but summer is a plausible
-confounder: the weekly series declines from June, before the August split. The
+confounder: the weekly series declines from June, before the event. The
 topology report in `topology_report.md` gives the seasonal view and treats
 `messages` as a comparison, not the primary claim.
 """

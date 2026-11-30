@@ -13,6 +13,8 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+from .events import SPLIT_DATE
+
 TOPOLOGY_METRICS = [
     "active_nodes",
     "edges",
@@ -116,8 +118,8 @@ def seasonal_summary(weekly: pd.DataFrame) -> pd.DataFrame:
     """Means for pre-summer, summer, post-event and late 2001."""
     periods = [
         ("pre_summer", "2001-01-01", "2001-06-01"),
-        ("summer", "2001-06-01", "2001-08-15"),
-        ("post", "2001-08-15", "2001-11-01"),
+        ("summer", "2001-06-01", SPLIT_DATE),
+        ("post", SPLIT_DATE, "2001-11-01"),
         ("late", "2001-11-01", "2002-01-01"),
     ]
     rows: list[dict[str, object]] = []
@@ -199,7 +201,11 @@ summer, and the August split is not a clean natural experiment. The graph
 measures below ask whether the internal network's *shape* changed, independent
 of how much mail was sent.
 
-## Pre/post 15 August 2001
+## Pre/post event
+
+Enron's press release is dated Tuesday, 14 August 2001. The week of 13 August
+contains the event and is excluded; the first full post-event week starts on
+20 August.
 
 | Metric | Before | After | Change | p | 95% CI |
 |---|---:|---:|---:|---:|---|

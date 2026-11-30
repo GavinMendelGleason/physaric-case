@@ -60,11 +60,11 @@ Stable across runs with the same key; irreversible without it. No reversible map
 
 ## Finding
 
-The primary claim is topological, not volume: internal-tie reciprocity rose from 0.0828 before 15 August to 0.1137 afterward (+37.4%), with a 95% bootstrap CI of [+0.0163, +0.0445] and Mann–Whitney p=0.00054. Transitivity rose +25.4% (p=0.023); density, average degree, maximum k-core and degree Gini stayed roughly flat. The graph became more reciprocal and clustered, not merely larger.
+The primary claim is topological, not volume: internal-tie reciprocity rose from 0.0833 before the 14 August event to 0.1137 afterward (+36.5%), with a 95% bootstrap CI of [+0.0165, +0.0441] and Mann–Whitney p=0.000735. The event week is excluded; the first full post-event week starts 20 August. Transitivity rose +25.8% (p=0.0246); density, average degree, maximum k-core and degree Gini stayed roughly flat. The graph became more reciprocal and clustered, not merely larger.
 
-Volume fell 27.3%, but summer is a plausible confounder. It is kept as a comparison and explicitly caveated in `finding.md` and `topology_report.md`, not used as the primary claim.
+Volume fell 28.8%, but summer is a plausible confounder. It is kept as a comparison and explicitly caveated in `finding.md` and `topology_report.md`, not used as the primary claim.
 
-The finding is selected by a deterministic rule (largest absolute percentage change among significant metrics), not by choosing a narrative after seeing the result. The full comparison table and three alternative split dates are emitted so a reader can audit the choice. The June split is not significant for reciprocity, so the August timing is not a clean natural experiment.
+The finding is selected by a deterministic rule (largest absolute percentage change among significant metrics), not by choosing a narrative after seeing the result. The full comparison table and three alternative split dates are emitted so a reader can audit the choice. The June split is not significant for reciprocity, so the event timing is not a clean natural experiment.
 
 ## Re-identification risk
 

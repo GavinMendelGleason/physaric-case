@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu
 
+from .events import SPLIT_DATE, clean_weekly
 from .topology import (
     METRICS,
     TOPOLOGY_METRICS,
@@ -143,12 +144,13 @@ def topology_report(
     monthly: pd.DataFrame,
     events: pd.DataFrame,
     out: str | Path,
-    split: str = "2001-08-15",
+    split: str = SPLIT_DATE,
 ) -> list[PeriodComparison]:
     """Compare topology separately from the volume series."""
+    weekly = clean_weekly(weekly)
     comparisons = compare_periods(weekly, split=split, metrics=TOPOLOGY_METRICS)
     robustness: list[dict[str, object]] = []
-    for alt in ["2001-06-01", "2001-08-15", "2001-10-01"]:
+    for alt in ["2001-06-01", SPLIT_DATE, "2001-10-01"]:
         alt_comps = compare_periods(
             weekly,
             split=alt,

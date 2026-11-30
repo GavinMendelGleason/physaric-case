@@ -45,7 +45,7 @@ def finding_chart(metric: str = "reciprocity") -> Path | None:
     fig, ax = plt.subplots(figsize=(8.6, 4.6), dpi=160)
     ax.plot(range(len(monthly)), values, color="#129B62", marker="o", linewidth=2.4, markersize=5)
     ax.axvline(7.0, color="#F59E0B", linestyle="--", linewidth=1.8)
-    ax.text(7.1, values.max() * 0.92, "15 Aug", color="#B45309", fontsize=9, fontweight="bold")
+    ax.text(7.1, values.max() * 0.92, "14 Aug", color="#B45309", fontsize=9, fontweight="bold")
     ax.set_xticks(range(len(monthly)))
     ax.set_xticklabels(labels, fontsize=10)
     ax.set_title(title, loc="left", fontsize=12, fontweight="bold")
@@ -128,12 +128,13 @@ def topology_effect_chart() -> Path | None:
     ax.axvline(0, color="#111827", linewidth=1)
     ax.set_yticks(list(y))
     ax.set_yticklabels([labels.get(m, m) for m in selected["metric"]], fontsize=10)
-    ax.set_xlabel("relative change after 15 Aug (%)", fontsize=10)
+    ax.set_xlabel("relative change after event (%)", fontsize=10)
     ax.set_title("Topology changed; size controls stayed flat", loc="left", fontsize=12, fontweight="bold")
     for yi, (_, row) in zip(y, selected.iterrows()):
         xval = row["percent_change"]
-        ax.text(xval + (0.8 if xval >= 0 else -0.8), yi, f"{xval:+.1f}%  p={row['p_value']:.3g}",
-                va="center", ha="left" if xval >= 0 else "right", fontsize=8.5, color="#334155")
+        shown = 0.0 if abs(xval) < 0.05 else xval
+        ax.text(shown + (0.8 if shown >= 0 else -0.8), yi, f"{shown:+.1f}%  p={row['p_value']:.3g}",
+                va="center", ha="left" if shown >= 0 else "right", fontsize=8.5, color="#334155")
     ax.set_xlim(-12, 48)
     ax.grid(axis="x", alpha=0.2)
     ax.spines[["top", "right"]].set_visible(False)
@@ -286,7 +287,7 @@ def build() -> None:
         im.paste(img, (980, 260))
     d.text((110, 770), "Seasonal means: summer dip, post recovery.", font=font(FR, 23), fill=MUTED)
     d.text((990, 770), "Green = p<0.05 and CI excludes zero.", font=font(FR, 23), fill=MUTED)
-    d.text((110, 815), "June placebo is not significant; August timing is not a clean experiment.", font=font(FS, 23), fill=ORANGE)
+    d.text((110, 815), "June placebo is not significant; event timing is not a clean experiment.", font=font(FS, 23), fill=ORANGE)
     slides.append(im)
 
     # 6

@@ -2,11 +2,11 @@
 
 ## Primary finding
 
-The **reciprocity of internal ties** rose after the mid-August 2001 CEO transition: from **0.0828** in the weeks before 15 August to **0.1137** afterward — a change of **+0.0309** (+37.4%).
+The **reciprocity of internal ties** rose after the 14 August 2001 CEO transition: from **0.0833** in the weeks before the event to **0.1137** afterward — a change of **+0.0304** (+36.5%). The event week is excluded; the first full post-event week starts 20 August.
 
-- 95% bootstrap CI for the difference: **[+0.0163, +0.0445]**
-- Mann–Whitney p-value: **0.0005425**
-- Weeks before/after: **33/20**
+- 95% bootstrap CI for the difference: **[+0.0165, +0.0441]**
+- Mann–Whitney p-value: **0.000735**
+- Weeks before/after (event week excluded): **32/20**
 - Confidence: **high** (observational, weekly snapshots; see limits)
 
 This is a change in the pattern of internal ties, not only a change in volume. It remains an association, not a causal claim.
@@ -33,7 +33,7 @@ The monthly series is saved in `monthly_metrics.csv` and plotted in `monthly_net
 ## Volume caveat
 
 Internal message volume fell over the same period, but summer is a plausible
-confounder: the weekly series declines from June, before the August split. The
+confounder: the weekly series declines from June, before the event. The
 topology report in `topology_report.md` gives the seasonal view and treats
 `messages` as a comparison, not the primary claim.
 
@@ -43,9 +43,9 @@ The same metric at three alternative split dates:
 
 | Split | Difference | Change | p | Same direction |
 |---|---:|---:|---:|---|
-| 2001-06-01 | +0.0060 | +6.6% | 0.8638 | True |
-| 2001-08-15 | +0.0309 | +37.4% | 0.0005425 | True |
-| 2001-10-01 | +0.0450 | +54.5% | 5.383e-06 | True |
+| 2001-06-01 | +0.0070 | +7.7% | 1 | True |
+| 2001-08-20 | +0.0304 | +36.5% | 0.000735 | True |
+| 2001-10-01 | +0.0446 | +53.8% | 6.556e-06 | True |
 
 See `comparisons.csv` for all metrics and `finding.json` for the full payload. The finding should not be read as proof that the CEO change caused the network change.
 

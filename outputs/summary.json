@@ -13,16 +13,16 @@
   "finding": {
     "metric": "reciprocity",
     "label": "reciprocity of internal ties",
-    "early_mean": 0.08280280046141579,
+    "early_mean": 0.08331238286074552,
     "late_mean": 0.11373213281273153,
-    "difference": 0.030929332351315744,
-    "percent_change": 37.35300277160083,
-    "p_value": 0.0005424644516932903,
-    "ci_low": 0.016326876478166965,
-    "ci_high": 0.04445547183202791,
+    "difference": 0.030419749951986014,
+    "percent_change": 36.51287948735284,
+    "p_value": 0.0007349657372942291,
+    "ci_low": 0.016504232449206863,
+    "ci_high": 0.044120535393991425,
     "confidence": "high",
     "direction": "rose",
-    "weeks_before": 33,
+    "weeks_before": 32,
     "weeks_after": 20
   },
   "outputs": [
