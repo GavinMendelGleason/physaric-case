@@ -14,7 +14,9 @@ from .analysis import build_finding
 from .ingest import ingest
 from .network import (
     external_share,
+    long_monthly_metrics,
     monthly_metrics,
+    plot_long_monthly,
     plot_monthly,
     topology_report,
     weekly_metrics,
@@ -50,12 +52,15 @@ def main(argv: list[str] | None = None) -> int:
 
     print("Building monthly/weekly network views", file=sys.stderr)
     monthly = monthly_metrics(events)
+    monthly_long = long_monthly_metrics(events)
     weekly = weekly_metrics(events)
     external = external_share(events)
     monthly.to_csv(out / "monthly_metrics.csv", index=False)
+    monthly_long.to_csv(out / "monthly_metrics_long.csv", index=False)
     weekly.to_csv(out / "weekly_metrics.csv", index=False)
     external.to_csv(out / "external_share.csv", index=False)
     plot_monthly(monthly, out)
+    plot_long_monthly(monthly_long, out)
 
     print("Writing topology report", file=sys.stderr)
     topology_report(weekly, monthly, events, out)
@@ -75,9 +80,11 @@ def main(argv: list[str] | None = None) -> int:
         "outputs": [
             "events.parquet",
             "monthly_metrics.csv",
+            "monthly_metrics_long.csv",
             "weekly_metrics.csv",
             "external_share.csv",
             "monthly_network.png",
+            "monthly_network_long.png",
             "topology_report.md",
             "topology_comparisons.csv",
             "seasonal_topology.csv",

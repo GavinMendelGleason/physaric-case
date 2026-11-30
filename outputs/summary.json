@@ -28,9 +28,11 @@
   "outputs": [
     "events.parquet",
     "monthly_metrics.csv",
+    "monthly_metrics_long.csv",
     "weekly_metrics.csv",
     "external_share.csv",
     "monthly_network.png",
+    "monthly_network_long.png",
     "topology_report.md",
     "topology_comparisons.csv",
     "seasonal_topology.csv",

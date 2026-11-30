@@ -53,14 +53,19 @@ def _internal_edges(events: pd.DataFrame) -> pd.DataFrame:
     return events.loc[events["internal_edge"]].copy()
 
 
-def monthly_metrics(events: pd.DataFrame) -> pd.DataFrame:
+def monthly_metrics(events: pd.DataFrame, years: tuple[int, ...] = (2001,)) -> pd.DataFrame:
     ev = _internal_edges(events)
-    ev = ev.loc[ev["sent_at"].dt.year == 2001].copy()
+    ev = ev.loc[ev["sent_at"].dt.year.isin(years)].copy()
     ev["month"] = ev["sent_at"].dt.strftime("%Y-%m")
     rows: list[dict[str, object]] = []
     for month, group in ev.groupby("month", sort=True):
         rows.append({"month": month, **metrics_for_group(group)})
     return pd.DataFrame(rows)
+
+
+def long_monthly_metrics(events: pd.DataFrame) -> pd.DataFrame:
+    """Monthly view spanning the usable Enron archive, not only 2001."""
+    return monthly_metrics(events, years=(1999, 2000, 2001, 2002))
 
 
 def weekly_metrics(events: pd.DataFrame) -> pd.DataFrame:
@@ -173,6 +178,48 @@ def topology_report(
     turnover = edge_turnover(events, freq="W")
     write_topology_outputs(weekly, monthly, turnover, comparisons, out, robustness)
     return comparisons
+
+
+def plot_long_monthly(monthly: pd.DataFrame, outdir: str | Path) -> None:
+    import matplotlib.pyplot as plt
+
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    if monthly.empty:
+        return
+    months = monthly["month"].tolist()
+    x = list(range(len(months)))
+    event_idx = months.index("2001-08") if "2001-08" in months else None
+    fig, axes = plt.subplots(2, 3, figsize=(15, 7.2), dpi=150, sharex=True)
+    panels = [
+        (axes[0, 0], "messages", "Internal messages"),
+        (axes[0, 1], "active_nodes", "Active internal nodes"),
+        (axes[0, 2], "edges", "Distinct internal ties"),
+        (axes[1, 0], "density", "Density"),
+        (axes[1, 1], "reciprocity", "Reciprocity"),
+        (axes[1, 2], "transitivity", "Transitivity"),
+    ]
+    for ax, col, title in panels:
+        ax.plot(x, monthly[col], color="#129B62", marker="o", markersize=2.5, linewidth=1.5)
+        if event_idx is not None:
+            ax.axvline(event_idx, color="#F59E0B", linestyle="--", linewidth=1.5)
+        ax.set_title(title, loc="left", fontweight="bold")
+        ax.grid(axis="y", alpha=0.22)
+        ax.spines[["top", "right"]].set_visible(False)
+    # Density is strictly positive in the long view; log keeps the 1999 spike
+    # and the 2000-2001 values on one readable axis.
+    axes[1, 0].set_yscale("log")
+    ticks = [i for i, m in enumerate(months) if m.endswith("-01") or m.endswith("-07")]
+    axes[1, 0].set_xticks(ticks)
+    axes[1, 0].set_xticklabels([months[i] for i in ticks], rotation=45, ha="right")
+    for ax in axes[1, 1:]:
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([months[i] for i in ticks], rotation=45, ha="right")
+    fig.suptitle("Monthly internal network, 1999-2002 (headers only)", x=0.06, ha="left", fontweight="bold")
+    fig.text(0.06, 0.925, "1999 is sparse; 2002 is partial. Orange line: 14 August 2001 event.", color="#64748B", fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(out / "monthly_network_long.png", bbox_inches="tight")
+    plt.close(fig)
 
 
 def plot_monthly(monthly: pd.DataFrame, outdir: str | Path) -> None:

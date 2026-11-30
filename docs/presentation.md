@@ -29,7 +29,16 @@ Show `outputs/finding.md` and `outputs/monthly_metrics.csv`.
 - September/October rise; June split not significant. Association, not causation.
 - Volume fell 28.8% but is summer-confounded; it is a comparison, not the pitch.
 
-## 5. Topology evidence — 2 minutes
+## 5. Longer view — 2 minutes
+
+Show `outputs/monthly_network_long.png`.
+
+- 1999–2002 monthly internal network, not only 2001.
+- 2000 provides a previous summer; 1999 is sparse and 2002 is partial.
+- The 2001 decline is part of a longer growth-and-contraction pattern, not an isolated year.
+- Event line is 14 August 2001.
+
+## 6. Topology evidence — 2 minutes
 
 Show `outputs/topology_report.md`.
 
@@ -38,7 +47,7 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 6. Small-world comparison — 2 minutes
+## 7. Small-world comparison — 2 minutes
 
 Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 
@@ -47,7 +56,7 @@ Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 - Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
 - `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
 
-## 7. Risk — 3 minutes
+## 8. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -57,7 +66,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 8. Trade-offs and next steps — 1 minute
+## 9. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.

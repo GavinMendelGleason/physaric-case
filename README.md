@@ -60,7 +60,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/monthly_metrics.csv` | Monthly 2001 network metrics |
 | `outputs/weekly_metrics.csv` | Weekly 2001 network metrics |
 | `outputs/external_share.csv` | Internal vs external edge share |
-| `outputs/monthly_network.png` | Monthly network chart |
+| `outputs/monthly_network.png` | Monthly 2001 network chart |
+| `outputs/monthly_metrics_long.csv` | Monthly 1999-2002 metrics |
+| `outputs/monthly_network_long.png` | Long-range monthly chart with coverage caveat |
 | `outputs/topology_report.md` | Graph measures, seasonal and split-sensitivity view |
 | `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
 | `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |
