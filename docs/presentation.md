@@ -29,7 +29,16 @@ Show `outputs/finding.md` and `outputs/monthly_metrics.csv`.
 - September/October rise; June split not significant. Association, not causation.
 - Volume fell 27.3% but is summer-confounded; it is a comparison, not the pitch.
 
-## 5. Risk — 3 minutes
+## 5. Topology evidence — 2 minutes
+
+Show `outputs/topology_report.md`.
+
+- Left: seasonal reciprocity/transitivity means; summer dip, post recovery.
+- Right: pre/post relative changes; green means p<0.05 and CI excludes zero.
+- Density, average degree, max k-core and degree Gini stay flat.
+- June placebo is not significant; the August timing is not a clean experiment.
+
+## 6. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -39,7 +48,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 6. Trade-offs and next steps — 2 minutes
+## 7. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.
@@ -53,3 +62,4 @@ Show `outputs/risk_report.md`.
 - Is it causal? No; observational weekly test.
 - Can you re-identify? Yes, likely, from behaviour; the risk report shows it and recommends aggregation/DP.
 - What would you do differently? Reviewed alias service, k-threshold/DP, connector provenance, DPIA.
+- Why two topology graphs? One shows the seasonal path; the other shows the effect is relational, not just more mail.

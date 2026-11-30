@@ -59,6 +59,91 @@ def finding_chart(metric: str = "reciprocity") -> Path | None:
     return path
 
 
+def seasonal_chart() -> Path | None:
+    path = OUT / "seasonal_topology.csv"
+    if not path.exists():
+        return None
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    data = pd.read_csv(path)
+    names = {
+        "pre_summer": "Pre-summer",
+        "summer": "Summer",
+        "post": "Post-Aug",
+        "late": "Late",
+    }
+    data["label"] = data["period"].map(names).fillna(data["period"])
+    fig, ax = plt.subplots(figsize=(7.8, 4.5), dpi=160)
+    x = range(len(data))
+    width = 0.36
+    ax.bar([i - width / 2 for i in x], data["reciprocity"], width, color="#129B62", label="reciprocity")
+    ax.bar([i + width / 2 for i in x], data["transitivity"], width, color="#94A3B8", label="transitivity")
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(data["label"], fontsize=10)
+    ax.set_ylabel("mean", fontsize=10)
+    ax.set_title("Seasonal view: reciprocity and transitivity", loc="left", fontsize=12, fontweight="bold")
+    ax.legend(frameon=False, fontsize=9, loc="upper left")
+    ax.grid(axis="y", alpha=0.25)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    out = PNG_DIR / "seasonal_topology.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def topology_effect_chart() -> Path | None:
+    path = OUT / "topology_comparisons.csv"
+    if not path.exists():
+        return None
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    data = pd.read_csv(path)
+    metrics = ["reciprocity", "transitivity", "density", "avg_degree", "max_k_core", "degree_gini"]
+    selected = data.loc[data["metric"].isin(metrics)].copy()
+    if selected.empty:
+        return None
+    order = {m: i for i, m in enumerate(metrics)}
+    selected["order"] = selected["metric"].map(order)
+    selected = selected.sort_values("order", ascending=False)
+    labels = {
+        "reciprocity": "reciprocity",
+        "transitivity": "transitivity",
+        "density": "density",
+        "avg_degree": "avg degree",
+        "max_k_core": "max k-core",
+        "degree_gini": "degree Gini",
+    }
+    sig = (selected["p_value"] < 0.05) & ((selected["ci_low"] > 0) | (selected["ci_high"] < 0))
+    colors = ["#129B62" if v else "#94A3B8" for v in sig]
+    fig, ax = plt.subplots(figsize=(7.8, 4.5), dpi=160)
+    y = range(len(selected))
+    ax.barh(list(y), selected["percent_change"], color=colors, height=0.58)
+    ax.axvline(0, color="#111827", linewidth=1)
+    ax.set_yticks(list(y))
+    ax.set_yticklabels([labels.get(m, m) for m in selected["metric"]], fontsize=10)
+    ax.set_xlabel("relative change after 15 Aug (%)", fontsize=10)
+    ax.set_title("Topology changed; size controls stayed flat", loc="left", fontsize=12, fontweight="bold")
+    for yi, (_, row) in zip(y, selected.iterrows()):
+        xval = row["percent_change"]
+        ax.text(xval + (0.8 if xval >= 0 else -0.8), yi, f"{xval:+.1f}%  p={row['p_value']:.3g}",
+                va="center", ha="left" if xval >= 0 else "right", fontsize=8.5, color="#334155")
+    ax.set_xlim(-12, 48)
+    ax.grid(axis="x", alpha=0.2)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    out = PNG_DIR / "topology_effect.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
@@ -187,6 +272,25 @@ def build() -> None:
 
     # 5
     im, d = base(5)
+    d.text((120, 80), "Topology, not just volume", font=font(FB, 58), fill=FG)
+    d.text((120, 155), "Reciprocity and closure rose; density and size controls stayed flat.", font=font(FR, 27), fill=MUTED)
+    seasonal = seasonal_chart()
+    if seasonal:
+        img = Image.open(seasonal).convert("RGB")
+        img.thumbnail((860, 470))
+        im.paste(img, (90, 260))
+    effect = topology_effect_chart()
+    if effect:
+        img = Image.open(effect).convert("RGB")
+        img.thumbnail((860, 470))
+        im.paste(img, (980, 260))
+    d.text((110, 770), "Seasonal means: summer dip, post recovery.", font=font(FR, 23), fill=MUTED)
+    d.text((990, 770), "Green = p<0.05 and CI excludes zero.", font=font(FR, 23), fill=MUTED)
+    d.text((110, 815), "June placebo is not significant; August timing is not a clean experiment.", font=font(FS, 23), fill=ORANGE)
+    slides.append(im)
+
+    # 6
+    im, d = base(6)
     d.text((120, 80), "Risk: pseudonyms are not anonymity", font=font(FB, 58), fill=FG)
     d.text((120, 155), "The network is a behavioural fingerprint. Test it, report it, mitigate it.", font=font(FR, 27), fill=MUTED)
     d.rounded_rectangle([120, 250, 900, 760], radius=22, fill=PANEL, outline=BORDER, width=2)
@@ -213,8 +317,8 @@ def build() -> None:
         y = para(d, "— " + t, 1010, y, 730, font(FR, 25), FG) + 18
     slides.append(im)
 
-    # 6
-    im, d = base(6)
+    # 7
+    im, d = base(7)
     d.text((120, 80), "Limits and trade-offs", font=font(FB, 58), fill=FG)
     items = [
         ("Corpus", "Senior-staff archive, not a census. Missing messages and aliases."),
@@ -230,8 +334,8 @@ def build() -> None:
         y = para(d, body, 400, y, 1350, font(FR, 27), FG) + 30
     slides.append(im)
 
-    # 7
-    im, d = base(7)
+    # 8
+    im, d = base(8)
     d.text((120, 80), "What I would do at Physaric", font=font(FB, 58), fill=FG)
     d.text((120, 155), "Formalise the flow model; test the data against it.", font=font(FR, 27), fill=MUTED)
     left = [
@@ -259,8 +363,8 @@ def build() -> None:
     d.text((120, 840), "Data is not proved. The model is proved; the data is checked against it.", font=font(FS, 31), fill=FG)
     slides.append(im)
 
-    # 8
-    im, d = base(8)
+    # 9
+    im, d = base(9)
     d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
     d.text((120, 285), "A graph finding with evidence.", font=font(FB, 74), fill=GREEN)
     d.text((120, 390), "A risk assessment that says what it cannot protect.", font=font(FB, 50), fill=FG)
