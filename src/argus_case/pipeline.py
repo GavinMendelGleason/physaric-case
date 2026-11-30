@@ -12,6 +12,7 @@ import pandas as pd
 
 from .analysis import build_finding
 from .blinded import build_blinded
+from .dyad import build_dyad_study
 from .ingest import ingest
 from .network import (
     external_share,
@@ -73,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     fixed_cohort(events, out)
     exposure_event_study(events, out)
     degree_null(events, out)
+    build_dyad_study(events, out)
 
     print("Writing topology report", file=sys.stderr)
     topology_report(weekly, monthly, events, out)
@@ -106,6 +108,12 @@ def main(argv: list[str] | None = None) -> int:
             "exposure_study.md",
             "degree_null.csv",
             "degree_null.md",
+            "dyad_weekly.csv",
+            "dyad_event_study.csv",
+            "dyad_event_study.png",
+            "dyad_did.csv",
+            "dyad_pre_event.csv",
+            "dyad_study.md",
             "weekly_metrics.csv",
             "external_share.csv",
             "monthly_network.png",

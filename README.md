@@ -39,8 +39,9 @@ Lean graph definitions and invariants, plus a Python cross-check:
 7. **Small-world comparison.** Node-count-scaled pre/post graphs against matched random, ring-lattice and scale-free references, with sampled BFS path lengths and a small-world sigma. Exploratory, not a classification.
 8. **Seasonal placebo and blinded detector.** A no-crisis 2000 calendar gives the same summer-to-autumn direction; a label-free graph-only change-point score ranks August 2001 third, not first. The finding is descriptive, not event-specific.
 9. **Coverage/exposure controls.** A fixed active-person cohort removes joiners/leavers; an executive-exposure event study compares exposed and unexposed people with a 2000 placebo; degree-preserving configuration nulls test reciprocity/transitivity against degree alone.
-10. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
-11. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
+10. **Dyad-level early warning.** Tracks reciprocal dyads, turn-taking and response gaps inside the executive neighborhood, with a 2000 calendar placebo. It does not produce a unique pre-event alarm.
+11. **Re-identification risk.** Direct-identifier scan, k-anonymity on behavioural quasi-identifiers, exact monthly activity linkage, and a mitigated view with coarse time, coarser bins, suppression and aggregation.
+12. **Lean formalisation.** `lean/` defines the shared graph vocabulary and proves the basic invariants under the same Nix/Lake/mathlib pattern as `../lean-llvm`.
 
 ## Deliverables
 
@@ -78,6 +79,12 @@ Lean graph definitions and invariants, plus a Python cross-check:
 | `outputs/exposure_study.md` | Exposure event-study caveats |
 | `outputs/degree_null.csv` | Degree-preserving null comparisons |
 | `outputs/degree_null.md` | Degree-null reading |
+| `outputs/dyad_weekly.csv` | Weekly dyad reciprocity/turn-taking by executive exposure |
+| `outputs/dyad_event_study.csv` | +/- 8-week dyad event study |
+| `outputs/dyad_event_study.png` | Dyad-level early-warning plot |
+| `outputs/dyad_did.csv` | Pre/post dyad differences |
+| `outputs/dyad_pre_event.csv` | Pre-event dyad window vs 2000 |
+| `outputs/dyad_study.md` | Dyad analysis caveats |
 | `outputs/topology_report.md` | Graph measures, seasonal and split-sensitivity view |
 | `outputs/topology_comparisons.csv` | Pre/post topology comparisons |
 | `outputs/seasonal_topology.csv` | Pre-summer, summer, post and late means |

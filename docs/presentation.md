@@ -57,7 +57,16 @@ Show `outputs/fixed_cohort.md`, `outputs/exposure_study.md`, `outputs/degree_nul
 - Degree-preserving null z is large in both periods; the structure is unusual, but not event-specific.
 - Reading: coverage control survives; event-specific exposure does not.
 
-## 8. Topology evidence — 2 minutes
+## 8. Dyad-level early warning — 2 minutes
+
+Show `outputs/dyad_study.md` and `outputs/dyad_event_study.png`.
+
+- Inner = both endpoints had pre-event direct contact with Lay/Skilling.
+- Track reciprocal dyads, turn-taking and response gaps.
+- 2001 inner turn-taking rises after the event, but 2000 inner also moves.
+- No pre-event break uniquely identifies 2001; this is the closest dyad-level test and it does not produce an alarm.
+
+## 9. Topology evidence — 2 minutes
 
 Show `outputs/topology_report.md`.
 
@@ -66,7 +75,7 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 9. Small-world comparison — 2 minutes
+## 10. Small-world comparison — 2 minutes
 
 Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 
@@ -75,7 +84,7 @@ Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 - Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
 - `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
 
-## 10. Risk — 3 minutes
+## 11. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -85,7 +94,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 11. Trade-offs and next steps — 1 minute
+## 12. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.
