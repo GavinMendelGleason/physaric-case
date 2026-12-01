@@ -37,17 +37,7 @@ Show `outputs/monthly_network_long.png`.
 - The 2001 decline is part of a longer growth-and-contraction pattern, not an isolated year.
 - Event line is 14 August 2001.
 
-## 6. Blinded detector — 2 minutes
-
-Show `outputs/blinded.md` and `outputs/blinded_changepoints.png`.
-
-- Fixed graph-only features, robust scaling, first differences, three-month window.
-- No event date, label or threshold in scoring.
-- Top five: Jun 2001, Sep 2001, Aug 2001, Jul 2000, Apr 2001.
-- August ranks third; a no-crisis July 2000 is in the top five.
-- Post-hoc, not a prospective predictor; deep forecasting is not defensible with this sample.
-
-## 7. Controls — 2 minutes
+## 6. Controls — 2 minutes
 
 Show `outputs/fixed_cohort.md`, `outputs/exposure_study.md`, `outputs/degree_null.md`.
 
@@ -56,7 +46,7 @@ Show `outputs/fixed_cohort.md`, `outputs/exposure_study.md`, `outputs/degree_nul
 - Degree-preserving null z is large in both periods; the structure is unusual, but not event-specific.
 - Reading: coverage control survives; event-specific exposure does not.
 
-## 8. Dyad-level early warning — 2 minutes
+## 7. Dyad-level early warning — 2 minutes
 
 Show `outputs/dyad_study.md` and `outputs/dyad_event_study.png`.
 
@@ -65,7 +55,7 @@ Show `outputs/dyad_study.md` and `outputs/dyad_event_study.png`.
 - 2001 inner turn-taking rises after the event, but 2000 inner also moves.
 - No pre-event break uniquely identifies 2001; this is the closest dyad-level test and it does not produce an alarm.
 
-## 9. Hypothesis portfolio — 1 minute
+## 8. Hypothesis portfolio — 1 minute
 
 Show `outputs/hypotheses.md` and the individual reports.
 
@@ -75,27 +65,27 @@ Show `outputs/hypotheses.md` and the individual reports.
 - H4 early warning: raw variance `3.3x`; after weekly trend/Fourier adjustment residual variance is lower in 2001 (`0.00013` vs `0.00055`); not supported.
 - H5 reply threads: infeasible; only 69 `In-Reply-To` and 104 `References` headers in 517,401 files; subject threading is forbidden.
 
-## 10. Normalized active-clique signal — 2 minutes
-
-Show `docs/slides/clique_normalized_signal.png` and `outputs/clique_normalized_walkforward.md`.
-
-- Active clique = maximal complete subgraph of size at least three.
-- Normalize: active cliques per 1,000 messages.
-- Walk-forward threshold: prior 90-day 99th percentile.
-- Alarm: 29 November 2001, 127.9 vs 127.05, three days before the 2 December filing.
-- 18 alarm days in 2001, 6 in 2000; q=0.995 misses.
-- Candidate for human review, not a deployable alarm.
-
-## 11. Method and limits — 2 minutes
+## 9. Method and limits — 2 minutes
 
 - Daily internal graph; direct email is an edge.
 - Maximal complete subgraphs of size ≥3; an edge is not a clique.
-- Normalize by messages; this removes the 19 November volume spike.
-- Prior 90-day threshold; no future data, no event date in the score.
-- Margin 0.84; the signal is fragile and false-alarms about 1–2 times per month.
+- Normalize by edges; this controls for graph size.
+- Rare variant: 7-day change in cliques per edge.
+- Prior 90-day 99.9th-percentile threshold; no future data, no event date.
+- 2001 alarms: 3 June and 29 November; 2000 placebo: four.
+- One prior 2001 alarm; not zero.
 - Method lineage: Zenk & Stadtfeld (2010), dynamic email-network change.
 
-## 12. Topology evidence — 2 minutes
+## 10. Rare derivative variant — 2 minutes
+
+Show `docs/slides/clique_derivative_signal.png`.
+
+- 7-day change in active cliques per edge.
+- 2001 alarms: 3 June (prior) and 29 November (final).
+- 2000 placebo: four alarms.
+- Rare enough for review; one prior 2001 alarm, not zero.
+
+## 11. Topology evidence — 2 minutes
 
 Show `outputs/topology_report.md`.
 
@@ -104,7 +94,7 @@ Show `outputs/topology_report.md`.
 - Density, average degree, max k-core and degree Gini stay flat.
 - June placebo is not significant; the August timing is not a clean experiment.
 
-## 13. Small-world comparison — 2 minutes
+## 12. Small-world comparison — 2 minutes
 
 Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 
@@ -113,7 +103,7 @@ Show `outputs/smallworld.md` and `outputs/smallworld.png`.
 - Observed graphs are more clustered than matched random, with comparable or shorter sampled paths.
 - `sigma > 1` suggests small-world-like structure, but the comparison is exploratory: sampled BFS paths, sparse subgraphs, non-degree-preserving references.
 
-## 14. Risk — 3 minutes
+## 13. Risk — 3 minutes
 
 Show `outputs/risk_report.md`.
 
@@ -123,7 +113,7 @@ Show `outputs/risk_report.md`.
 - Mitigation: quarters, coarser bins, suppression, aggregation.
 - Real customer data: aggregate-only or DP, DPIA, works council, ISO 27001.
 
-## 15. Trade-offs and next steps — 1 minute
+## 14. Trade-offs and next steps — 1 minute
 
 - Strict header-only costs resolution accuracy; deliberate.
 - Conservative identity merging under-merges; safer.

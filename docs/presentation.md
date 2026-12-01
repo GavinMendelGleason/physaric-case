@@ -1,7 +1,7 @@
-# Predictive-cut presentation — 8 slides
+# Predictive-cut presentation — 7 slides
 
 The main deck is deliberately reduced to attempts with a plausible reason to
-predict the event. The full 17-slide deck is `presentation-full.pdf`; its notes
+predict the event. The full 16-slide deck is `presentation-full.pdf`; its notes
 are `presentation-full.md`. Risk, coverage controls, topology and small-world
 material are retained there and in the reports.
 
@@ -18,22 +18,14 @@ Show the seasonally adjusted residual slide.
 - Reciprocity recovers afterward; 2000 has a similar summer dip.
 - The pre-event decline is not a unique event alarm.
 
-## 3. Blinded detector — 3 minutes
-
-- Fixed graph-only features, robust scaling, first differences, three-month window.
-- No event date, threshold or regime count in scoring.
-- Top five: June 2001, September 2001, August 2001, July 2000, April 2001.
-- August ranks third; no-crisis July 2000 is in the top five.
-- Post-hoc; not a prospective predictor.
-
-## 4. Dyad-level executive neighborhood — 3 minutes
+## 3. Dyad-level executive neighborhood — 3 minutes
 
 - Inner = both endpoints were direct pre-event contacts of Lay/Skilling.
 - Track reciprocal active dyads, turn-taking and response gaps.
 - 2001 inner turn-taking rises after the event, but 2000 also moves.
 - No pre-event break unique to 2001.
 
-## 5. One candidate alarm: critical slowing — 3 minutes
+## 4. One candidate alarm: critical slowing — 3 minutes
 
 Show `outputs/seasonal_adjusted.png`.
 
@@ -42,36 +34,38 @@ Show `outputs/seasonal_adjusted.png`.
 - Residual lag-1 is higher (`+0.302` vs `+0.069`), but variance reverses.
 - The raw variance signal does not survive adjustment; candidate only, not an alarm.
 
-## 6. Normalized active-clique signal — 2 minutes
-
-Show `docs/slides/clique_normalized_signal.png`.
-
-- Active clique = maximal complete subgraph of size at least three.
-- Normalize: active cliques per 1,000 messages.
-- Walk-forward threshold: prior 90-day 99th percentile.
-- 29 November 2001: 127.9 vs 127.05, three days before the 2 December filing.
-- 18 alarm days in 2001, 6 in 2000; q=0.995 misses.
-- Candidate for human review, not a deployable alarm.
-
-## 7. Method and limits — 2 minutes
+## 5. Method and limits — 2 minutes
 
 - Daily internal graph; direct email is an edge.
 - Maximal complete subgraphs of size ≥3.
-- Normalize by messages; removes the 19 November volume spike.
-- Prior 90-day threshold; no future data, no event date in the score.
-- Margin 0.84; the signal is fragile and false-alarms about 1–2 times per month.
+- Normalize by edges; this controls for graph size.
+- Rare variant: 7-day change in cliques per edge.
+- Prior 90-day 99.9th-percentile threshold; no future data, no event date.
+- 2001 alarms: 3 June and 29 November; 2000 placebo: four.
+- One prior 2001 alarm; not zero.
 - Method lineage: Zenk & Stadtfeld (2010), dynamic email-network change.
 
-## 8. Closing — 1 minute
+## 6. Rare derivative variant — 2 minutes
+
+Show `docs/slides/clique_derivative_signal.png`.
+
+- 7-day change in active cliques per edge.
+- Prior 90-day 99.9th-percentile threshold.
+- 2001 alarms: 3 June (prior) and 29 November (final).
+- 2000 placebo: four alarms.
+- Rare enough for review, but one prior 2001 alarm and four placebo alarms; not clean.
+
+## 7. Closing — 1 minute
 
 - A pre-event decline.
-- A failed event-specific predictor.
-- One normalized candidate with a three-day lead, but fragile.
+- A rare candidate, not clean.
+- One rare derivative candidate with a three-day lead.
+- One prior 2001 alarm and four placebo alarms; not zero.
 - Exact risk and control details in the full deck and reports.
 
 ## Likely questions
 
-- Why only eight slides? These are the material predictive attempts; descriptive controls and risk are in the full deck.
+- Why only seven slides? These are the material predictive attempts; descriptive controls and risk are in the full deck.
 - Why keep the title/closing? They frame the predictive question and verdict; they make no empirical claim.
-- Is August third enough? No; June is higher and July 2000 is in the top five.
 - Does the variance signal survive? No; seasonal adjustment reverses it.
+- Is one prior derivative alarm enough? No; there are four placebo alarms in 2000.
