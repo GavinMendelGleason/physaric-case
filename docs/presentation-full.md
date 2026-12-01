@@ -11,6 +11,7 @@ Argus reads communication metadata to show how organisations actually work. The 
 - Subject, folders, file names, MIME headers and body are discarded at read time.
 - Sentinel-body test.
 - Transient direct identifiers; HMAC output; no raw identifiers in `outputs/`.
+- Task rules: pseudonymise people and organisations; build the network over time; give one finding with evidence and confidence; assess re-identification risk and show mitigation; deliver one-command repo, tests, decision record, AI workflow and deck.
 
 ## 3. Pipeline — 3 minutes
 
@@ -119,6 +120,14 @@ Show `outputs/risk_report.md`.
 - Conservative identity merging under-merges; safer.
 - What I would change with real customer data.
 - What I would do first at Physaric: formalise the flow model and graph vocabulary in Lean; keep Python as the empirical instrument.
+
+## 15. Closing — 1 minute
+
+Enjoy the analysis.
+
+Thank you,
+
+Dr. Gavin Mendel-Gleason
 
 ## Likely questions
 

@@ -259,8 +259,8 @@ def build() -> None:
 
     # 2
     im, d = base(2)
-    d.text((120, 80), "The rule: content never enters", font=font(FB, 58), fill=FG)
-    d.text((120, 155), "Headers only. The parser is an allowlist, not a filter after the fact.", font=font(FR, 27), fill=MUTED)
+    d.text((120, 80), "The rules", font=font(FB, 58), fill=FG)
+    d.text((120, 155), "Headers only. The task also fixes privacy, evidence and deliverables.", font=font(FR, 26), fill=MUTED)
     bullets = [
         ("Read", "Stop at the first blank line. Never read the body."),
         ("Allow", "From, To, Cc, Bcc, Date, Message-ID and X- variants."),
@@ -268,10 +268,22 @@ def build() -> None:
         ("Transient", "Names and addresses are held only for resolution and HMAC."),
         ("Prove", "A sentinel-body test asserts the body never reaches the record."),
     ]
-    y = 260
+    y = 250
     for label, text in bullets:
         d.text((140, y), label.upper(), font=font(FS, 24), fill=GREEN)
-        y = para(d, text, 360, y - 2, 1350, font(FR, 28), FG, 37) + 24
+        y = para(d, text, 350, y - 2, 640, font(FR, 25), FG, 33) + 18
+    d.rounded_rectangle([1020, 230, 1800, 930], radius=22, fill=PANEL, outline=BORDER, width=2)
+    d.text((1050, 258), "Task requirements", font=font(FS, 31), fill=ORANGE)
+    rules = [
+        "Pseudonymise people and organisations; no raw identifiers in outputs.",
+        "Build the communication network over time.",
+        "Give one finding with evidence and confidence.",
+        "Assess re-identification risk and show mitigation.",
+        "Deliver one-command repo, tests, decision record, AI workflow and deck.",
+    ]
+    y = 330
+    for text in rules:
+        y = para(d, "— " + text, 1050, y, 710, font(FR, 24), FG, 32) + 20
     slides.append(im)
 
     # 3
@@ -517,14 +529,9 @@ def build() -> None:
 
     # 16
     im, d = base(16)
-    d.text((120, 180), "Headers only.", font=font(FB, 78), fill=FG)
-    d.text((120, 285), "A pre-event decline.", font=font(FB, 74), fill=GREEN)
-    d.text((120, 380), "A rare candidate, not clean.", font=font(FB, 58), fill=ORANGE)
-    d.text((120, 470), "A risk assessment that says what it cannot protect.", font=font(FB, 42), fill=FG)
-    d.text((120, 570), "One command. Tests included. No raw identifiers in outputs.", font=font(FR, 30), fill=MUTED)
-    d.line([120, 640, 760, 640], fill=ORANGE, width=6)
-    d.text((120, 690), "Gavin Mendel-Gleason", font=font(FS, 30), fill=FG)
-    d.text((120, 735), "Repository · decision record · AI workflow · this deck", font=font(FR, 25), fill=MUTED)
+    d.text((120, 260), "Enjoy the analysis.", font=font(FB, 86), fill=FG)
+    d.text((120, 420), "Thank you,", font=font(FR, 50), fill=MUTED)
+    d.text((120, 500), "Dr. Gavin Mendel-Gleason", font=font(FS, 54), fill=GREEN)
     slides.append(im)
 
     for i, slide in enumerate(slides, 1):
@@ -540,7 +547,7 @@ def build() -> None:
     # Predictive cut: title, pre-event signal, dyad alarm, critical-slowing,
     # active-clique derivative + method, closing.
     # The full deck is preserved separately.
-    selected_indices = [0, 3, 6, 7, 8, 9, 15]
+    selected_indices = [0, 1, 3, 6, 7, 8, 9, 15]
     selected: list[Image.Image] = []
     for new_number, index in enumerate(selected_indices, 1):
         slide = slides[index].copy()

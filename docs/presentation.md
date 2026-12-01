@@ -1,4 +1,4 @@
-# Predictive-cut presentation — 7 slides
+# Predictive-cut presentation — 8 slides
 
 The main deck is deliberately reduced to attempts with a plausible reason to
 predict the event. The full 16-slide deck is `presentation-full.pdf`; its notes
@@ -9,7 +9,16 @@ material are retained there and in the reports.
 
 Header-only Enron network; descriptive and predictive attempts, no content.
 
-## 2. The signal starts before the event — 4 minutes
+## 2. The rules — 2 minutes
+
+- Content never enters: stop at the first blank line; body and subject are discarded.
+- Allowlist only From/To/Cc/Bcc/Date/Message-ID and X- variants.
+- Pseudonymise people and organisations; no raw identifiers in outputs.
+- Build the network over time; give one finding with evidence and confidence.
+- Assess re-identification risk and show mitigation.
+- Deliver one-command repo, tests, decision record, AI workflow and deck.
+
+## 3. The signal starts before the event — 4 minutes
 
 Show the seasonally adjusted residual slide.
 
@@ -18,14 +27,14 @@ Show the seasonally adjusted residual slide.
 - Reciprocity recovers afterward; 2000 has a similar summer dip.
 - The pre-event decline is not a unique event alarm.
 
-## 3. Dyad-level executive neighborhood — 3 minutes
+## 4. Dyad-level executive neighborhood — 3 minutes
 
 - Inner = both endpoints were direct pre-event contacts of Lay/Skilling.
 - Track reciprocal active dyads, turn-taking and response gaps.
 - 2001 inner turn-taking rises after the event, but 2000 also moves.
 - No pre-event break unique to 2001.
 
-## 4. One candidate alarm: critical slowing — 3 minutes
+## 5. One candidate alarm: critical slowing — 3 minutes
 
 Show `outputs/seasonal_adjusted.png`.
 
@@ -34,7 +43,7 @@ Show `outputs/seasonal_adjusted.png`.
 - Residual lag-1 is higher (`+0.302` vs `+0.069`), but variance reverses.
 - The raw variance signal does not survive adjustment; candidate only, not an alarm.
 
-## 5. Method and limits — 2 minutes
+## 6. Method and limits — 2 minutes
 
 - Daily internal graph; direct email is an edge.
 - Maximal complete subgraphs of size ≥3.
@@ -45,7 +54,7 @@ Show `outputs/seasonal_adjusted.png`.
 - One prior 2001 alarm; not zero.
 - Method lineage: Zenk & Stadtfeld (2010), dynamic email-network change.
 
-## 6. Rare derivative variant — 2 minutes
+## 7. Rare derivative variant — 2 minutes
 
 Show `docs/slides/clique_derivative_signal.png`.
 
@@ -55,17 +64,17 @@ Show `docs/slides/clique_derivative_signal.png`.
 - 2000 placebo: four alarms.
 - Rare enough for review, but one prior 2001 alarm and four placebo alarms; not clean.
 
-## 7. Closing — 1 minute
+## 8. Closing — 1 minute
 
-- A pre-event decline.
-- A rare candidate, not clean.
-- One rare derivative candidate with a three-day lead.
-- One prior 2001 alarm and four placebo alarms; not zero.
-- Exact risk and control details in the full deck and reports.
+Enjoy the analysis.
+
+Thank you,
+
+Dr. Gavin Mendel-Gleason
 
 ## Likely questions
 
-- Why only seven slides? These are the material predictive attempts; descriptive controls and risk are in the full deck.
+- Why only eight slides? These are the material predictive attempts; descriptive controls and risk are in the full deck.
 - Why keep the title/closing? They frame the predictive question and verdict; they make no empirical claim.
 - Does the variance signal survive? No; seasonal adjustment reverses it.
 - Is one prior derivative alarm enough? No; there are four placebo alarms in 2000.
