@@ -2,21 +2,54 @@
 
 Header-only analysis of the public Enron email corpus for the Physaric engineering case.
 
-## One command
+## Build
+
+Prerequisites: Python 3.12, `uv`, and `git`. The first run downloads the
+public Enron maildir unless `ENRON_DATA_DIR` points at an existing corpus.
+
+### One command
 
 ```bash
 ./run.sh
 ```
 
-This downloads and extracts the corpus if needed, installs the Python environment with `uv`, and writes all outputs to `outputs/`.
+`run.sh`:
+
+1. downloads and extracts the Enron corpus if `data/enron/maildir` is absent;
+2. installs the locked Python environment with `uv sync --frozen`;
+3. runs the header-only pipeline into `outputs/` (or `ARGUS_OUT`);
+4. builds `docs/presentation.pdf`, `docs/presentation-full.pdf`, and the
+   `docs/slides/*.png` images from those outputs.
+
+A clean checkout rebuild is therefore:
 
 ```bash
-# optional overrides
-ENRON_DATA_DIR=/path/to/enron ./run.sh
-ARGUS_OUT=/path/to/out ./run.sh
+git clone https://github.com/GavinMendelGleason/physaric-case.git
+cd physaric-case
+./run.sh
 ```
 
-Tests:
+To reuse an existing corpus instead of downloading:
+
+```bash
+ENRON_DATA_DIR=/path/to/enron ./run.sh
+ARGUS_OUT=/path/to/out ENRON_DATA_DIR=/path/to/enron ./run.sh
+```
+
+The presentation build reads the same `ARGUS_OUT` as the pipeline.
+
+### Generated artefacts
+
+- `outputs/` — analysis tables, findings, risk report and plots.
+- `docs/presentation.pdf` — 8-slide predictive cut.
+- `docs/presentation-full.pdf` — 16-slide full deck.
+- `docs/slides/*.png` — slide source images and chart images.
+- `docs/decision-record.pdf` — checked-in one-page decision record.
+
+`data/` and `outputs/` are gitignored; the generated PDFs and slide images are
+committed so the submitted deck is inspectable from the repository.
+
+### Tests
 
 ```bash
 uv run pytest
@@ -52,7 +85,7 @@ Lean graph definitions and invariants, plus a Python cross-check:
 - `outputs/smallworld.md` — node-count small-world comparison and caveats
 - `outputs/smallworld.png` — clustering, path-length and sigma curves
 - `outputs/risk_report.md` — linkage and k-anonymity risk, plus a mitigated view
-- `docs/presentation.pdf` — predictive cut: six slides with a plausible event-prediction rationale
+- `docs/presentation.pdf` — predictive cut: eight slides with a plausible event-prediction rationale
 - `docs/presentation-full.pdf` — full 16-slide walkthrough, including controls, risk and descriptive material
 - `docs/decision-record.md` — bounded data decisions
 - `docs/ai-workflow.md` — what AI was used for, and what it was not

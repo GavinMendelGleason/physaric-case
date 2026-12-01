@@ -11,8 +11,11 @@ if [[ ! -d "$DATA_DIR/maildir" ]]; then
 fi
 
 mkdir -p "$OUT_DIR"
-uv sync --quiet
+uv sync --frozen --quiet
 PYTHONPATH="$ROOT/src" uv run python -m argus_case.pipeline \
   --maildir "$DATA_DIR/maildir" \
   --out "$OUT_DIR" \
   --key-file "$ROOT/data/private/pseudonym.key"
+
+echo "Building presentation PDFs"
+uv run python "$ROOT/scripts/make_presentation.py"

@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs"
+OUT = Path(os.environ.get("ARGUS_OUT", ROOT / "outputs"))
 DEST = ROOT / "docs" / "presentation.pdf"
 PNG_DIR = ROOT / "docs" / "slides"
 W, H = 1920, 1080
